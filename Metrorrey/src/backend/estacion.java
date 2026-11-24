@@ -5,9 +5,9 @@ public class estacion {
     boolean extremoLinea; //si es extremo de la linea
     boolean transbordo;
     
-    public estacion(String nombre, boolean finLinea, boolean transbordo) {
+    public estacion(String nombre, boolean extremoLinea, boolean transbordo) {
         this.nombre = nombre;
-        this.finLinea = finLinea;
+        this.extremoLinea = extremoLinea;
         this.transbordo = transbordo;
     }
 }
