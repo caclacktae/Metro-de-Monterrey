@@ -1,16 +1,24 @@
 package backend;
 
 public class estacion {
+<<<<<<< HEAD
     String nombre; // nombre de la estación
     boolean extremoLinea; // si es extremo de la linea
     boolean transbordo; // si tiene trasbordo o no
     linea[][] lineas; // Si es transbordo, se guardan las lineas a las que pertenece la estación
 
     public estacion(String nombre, boolean extremoLinea, boolean transbordo, linea[][] lineas) {
+=======
+    String nombre; //nombre de la estación
+    boolean extremoLinea; //si es extremo de la linea
+    boolean transbordo; //si tiene trasbordo o no
+    //int [] lineas; //Si es transbordo, se guardan las lineas a las que pertenece la estación
+    
+    public estacion(String nombre, boolean extremoLinea, boolean transbordo) {
+>>>>>>> d100221 (	modified:   Metrorrey/src/backend/estacion.java)
         this.nombre = nombre;
         this.extremoLinea = extremoLinea;
         this.transbordo = transbordo;
-        this.lineas = lineas;
     }
 
     // >no veo la utilidad del attr lineas lo dejo porsiaca. -Pablo.V
@@ -42,3 +50,4 @@ public class estacion {
         return this.transbordo;
     }
 }
+
