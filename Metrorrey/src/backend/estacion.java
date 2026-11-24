@@ -18,7 +18,7 @@ public class estacion {
         this.extremoLinea = extremoLinea;
         this.transbordo = transbordo;
     }
-    // getters por si hiceran falta. -Pablo
+    // getters por si hiceran falta (sigo pensando que los atributos deberían ser privados, los de línea también). -Pablo
     public String getNombreE() {
     	return this.nombre;
     }
