@@ -9,4 +9,11 @@ public class linea {
         this.nombre = nombre;
         this.estaciones = estaciones;
     }
+    //getters de linea por si hicieran falta. -Pablo
+    public String getLinea() {
+    	return this.nombre;
+    }
+    public ArrayList<estacion> getEstaciones(){
+    	return this.estaciones;
+    }
 }
