@@ -12,4 +12,10 @@ public class estacion {
         this.transbordo = transbordo;
         this.lineas = lineas;
     }
+    //no veo la utilidad del attr lineas lo dejo porsiaca. -Pablo.V
+    public estacion(String nombre, boolean extremoLinea, boolean transbordo) {
+        this.nombre = nombre;
+        this.extremoLinea = extremoLinea;
+        this.transbordo = transbordo;
+    }
 }
