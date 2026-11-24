@@ -18,4 +18,14 @@ public class estacion {
         this.extremoLinea = extremoLinea;
         this.transbordo = transbordo;
     }
+    // getters por si hiceran falta. -Pablo
+    public String getNombreE() {
+    	return this.nombre;
+    }
+    public boolean esExtremo() {
+    	return this.extremoLinea;
+    }
+    public boolean esTransbordo() {
+    	return this.transbordo;
+    }
 }
