@@ -1,4 +1,5 @@
 package backend;
+
 //esto se me ocurre para la hora de calcular los viajes he dejado un par de cosas de idea inicial
 //mañana seguiré con esto. -Pablo
 public class viaje {
@@ -7,23 +8,28 @@ public class viaje {
 	private String hSalida;
 	private String hLlegada;
 	private String tiempoAtm;
-	private String duracion;
-	private double distancia;
-	
-	public viaje(estacion o, estacion d,String t) {
-		origen=o;
-		destino=d;
-		tiempoAtm=t;
-		duracion=calculoDuracion();
-		distancia=calculoDistancia(o,d);
-		
+	private float duracion;
+	private float distancia;
+
+	public viaje(estacion o, estacion d, String t) {
+		origen = o;
+		destino = d;
+		tiempoAtm = t;
+		duracion = calculoDuracion();
+		distancia = calculoDistancia(o, d);
+
 	}
-	public String calculoDuracion() {
-		return "";
-		}
-	
-	public int calculoDistancia(estacion o, estacion d) {
+
+	public float calculoDuracion() {
+		return 0;
+	}
+
+	public float calculoDistancia(estacion o, estacion d) {
+
 		return 0;
 	}
 
 }
+// NOTE: corrección de formatos de duración y distancia (double es un float de
+// doble precisión, innecesario) y la duración o se da en una unidad numérica
+// del palo '3,5' horas, o se da como 3 horas 30 minutos. -J.Vinuesa
