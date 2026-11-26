@@ -394,8 +394,8 @@ public class GUI extends JFrame {
 		JMenuItem acerca = new JMenuItem("Cómo usar");
 		acerca.addActionListener(
 				e -> JOptionPane.showMessageDialog(
-						this, "• CLick en una estación: 1º Origen, 2º Destino, 3º Reinicia.\n"
-								+ "• Rueda del mouse: zoom.\n" + "• Arrastrar: mover el mapa.",
+						this,"Para encontrar la ruta más corta:\n" + "• Click sobre la estación de origen\n" + "• Click sobre la estación destino\n" + "• Reinicie\n"
+								+"Desplazamiento sobre el mapa:\n" + "• Rueda del mouse: zoom\n" + "• Sostener y arrastrar: mover el mapa",
 						"Ayuda", JOptionPane.INFORMATION_MESSAGE));
 		ayuda.add(acerca);
 
