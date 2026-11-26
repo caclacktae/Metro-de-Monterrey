@@ -300,7 +300,7 @@ public class GUI extends JFrame {
 	private final Algoritmo algoritmo = new Algoritmo(datos);
 	private JComboBox<Estacion> cbOrigen = new JComboBox<>();
 	private JComboBox<Estacion> cbDestino = new JComboBox<>();
-	private final JLabel lblResultado = new JLabel("Selecciona origne y Destino.");
+	private final JLabel lblResultado = new JLabel("Seleccione la estación de origen y destino");
 	private MapaPanel mapa;
 	private boolean actualizando = false;
 
@@ -425,7 +425,7 @@ public class GUI extends JFrame {
 		Estacion o = (Estacion) cbOrigen.getSelectedItem();
 		Estacion d = (Estacion) cbDestino.getSelectedItem();
 		if (o == null || d == null) {
-			lblResultado.setText("Selecciona origen y destino.");
+			lblResultado.setText("Seleccione la estación de origen y destino");
 			return;
 		}
 		List<Estacion> ruta = algoritmo.calcularRuta(o, d);
@@ -454,7 +454,7 @@ public class GUI extends JFrame {
 		cbOrigen.setSelectedIndex(-1);
 		cbDestino.setSelectedIndex(-1);
 		mapa.setRuta(Collections.emptyList(), null, null);
-		lblResultado.setText("Selecciona origen y destino.");
+		lblResultado.setText("Seleccione la estación de origen y destino");
 	}
 
 	public static void main(String[] args) {
