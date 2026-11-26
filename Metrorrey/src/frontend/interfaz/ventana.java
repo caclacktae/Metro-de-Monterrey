@@ -9,5 +9,6 @@ public class ventana {
         ventana.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); //cuando se cierre la ventana, se cierra el programa
         ventana.setVisible(true);//ventana visible
         ventana.setLocationRelativeTo(null); //ventana centrada
+        setLayout(new BorderLayout()); //distribución de la ventana
     }
 }
