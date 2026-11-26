@@ -374,11 +374,11 @@ public class GUI extends JFrame {
 		// VISTA : Acercar, Alejar y Restablecer zoom
 		JMenu vista = new JMenu("Vista");
 		JMenuItem acercar = new JMenuItem("Acercar");
-		acercar.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_PLUS, InputEvent.CTRL_DOWN_MASK));
+		acercar.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_ADD, InputEvent.CTRL_DOWN_MASK));
 		acercar.addActionListener(e -> mapa.zoomCentro(1.25));
 
 		JMenuItem alejar = new JMenuItem("Alejar");
-		alejar.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_MINUS, InputEvent.CTRL_DOWN_MASK));
+		alejar.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_SUBTRACT, InputEvent.CTRL_DOWN_MASK));
 		alejar.addActionListener(e -> mapa.zoomCentro(0.8));
 
 		JMenuItem restablecer = new JMenuItem("Restablecer vista");
