@@ -10,7 +10,7 @@ public class coordenadas {
 
     //calculo de la escala
     private static final double COS_LAT = Math.cos(Math.toRadians((MIN_LAT + MAX_LAT) / 2.0));
-    private static final double ESCALA = Math.min(800.0/(MAX_LON - MIN_LON)*COS_LAT, 600.0/(MAX_LAT - MIN_LAT)));
+    private static final double ESCALA = Math.min(800.0/(MAX_LON - MIN_LON)*COS_LAT, 600.0/(MAX_LAT - MIN_LAT));
 
     private double latitud; //norte o sur
     private double longitud; //este u oeste
