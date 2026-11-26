@@ -3,15 +3,15 @@ package backend;
 //esto se me ocurre para la hora de calcular los viajes he dejado un par de cosas de idea inicial
 //mañana seguiré con esto. -Pablo
 public class viaje {
-	private estacion origen;
-	private estacion destino;
+	private Estacion origen;
+	private Estacion destino;
 	private String hSalida;
 	private String hLlegada;
 	private String tiempoAtm;
 	private float duracion;
 	private float distancia;
 
-	public viaje(estacion o, estacion d, String t) {
+	public viaje(Estacion o, Estacion d, String t) {
 		origen = o;
 		destino = d;
 		tiempoAtm = t;
@@ -24,7 +24,7 @@ public class viaje {
 		return 0;
 	}
 
-	public float calculoDistancia(estacion o, estacion d) {
+	public float calculoDistancia(Estacion o, Estacion d) {
 
 		return 0;
 	}
