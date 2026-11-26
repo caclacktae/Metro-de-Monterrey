@@ -17,7 +17,7 @@ public class coordenadas {
     private double escalaLatitud; //latitud corregida, eje y
     private double escalaLongitud; //longitud corregida, eje x
 
-    public coordenadas(double latitud, double longitud) {
+    public coordenadas(double longitud, double latitud) {
         this.latitud = latitud;
         this.longitud = longitud;
         this.escalaLatitud = (longitud - MIN_LON)*COS_LAT*ESCALA; //eje y: invertido para swing, arriba (norte) a abajo (sur) 
