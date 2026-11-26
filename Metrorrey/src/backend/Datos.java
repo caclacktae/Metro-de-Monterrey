@@ -7,7 +7,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-import static frontend.coordenadasReales.*;
 
 public class Datos {
 	
@@ -87,7 +86,7 @@ public class Datos {
 	private final Map<String, double[]> coords = new LinkedHashMap<>();
 
 	private void cargarCoordenadas() {
-	    coords.put("Talleres",              new double[]{ talleres.getEscalaLatitud(), talleres.getEscalaLongitud() });
+	    coords.put("Talleres",              new double[]{ 100, 100 });
 	    coords.put("San Bernabé",           new double[]{ 180, 150 });
 	    coords.put("Unidad Modelo",         new double[]{ 250, 190 });
 	    coords.put("Aztalán",               new double[]{ 320, 230 });

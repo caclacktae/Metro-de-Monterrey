@@ -1,4 +1,4 @@
-package frontend;
+package backend;
 
 public class coordenadas {
 
@@ -10,7 +10,7 @@ public class coordenadas {
 
     //calculo de la escala
     private static final double COS_LAT = Math.cos(Math.toRadians((MIN_LAT + MAX_LAT) / 2.0));
-    private static final double ESCALA = Math.min(800.0/(MAX_LON - MIN_LON)*COS_LAT, 600.0/(MAX_LAT - MIN_LAT));
+    public static final double ESCALA = Math.min(800.0/(MAX_LON - MIN_LON)*COS_LAT, 600.0/(MAX_LAT - MIN_LAT));
 
     private double latitud; //norte o sur
     private double longitud; //este u oeste
@@ -20,8 +20,8 @@ public class coordenadas {
     public coordenadas(double latitud, double longitud) {
         this.latitud = latitud;
         this.longitud = longitud;
-        this.escalaLatitud = (longitud - MIN_LON)*COS_LAT*ESCALA; //eje x: izquierda (oeste) a derecha(este)
-        this.escalaLongitud = (MAX_LAT - latitud)*ESCALA;//eje y: invertido para swing, arriba (norte) a abajo (sur)
+        this.escalaLatitud = (longitud - MIN_LON)*COS_LAT*ESCALA; //eje y: invertido para swing, arriba (norte) a abajo (sur) 
+        this.escalaLongitud = (MAX_LAT - latitud)*ESCALA;//eje x: izquierda (oeste) a derecha(este)
     }
 
     public double getLatitud() {
