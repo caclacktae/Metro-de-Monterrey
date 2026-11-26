@@ -20,8 +20,8 @@ public class coordenadas {
     public coordenadas(double latitud, double longitud) {
         this.latitud = latitud;
         this.longitud = longitud;
-        this.escalaLatitud = (longitud - MIN_LON)*COS_LAT*ESCALA;
-        this.escalaLongitud = (MAX_LAT - latitud)*ESCALA;
+        this.escalaLatitud = (longitud - MIN_LON)*COS_LAT*ESCALA; //eje x: izquierda (oeste) a derecha(este)
+        this.escalaLongitud = (MAX_LAT - latitud)*ESCALA;//eje y: invertido para swing, arriba (norte) a abajo (sur)
     }
 
     public double getLatitud() {
@@ -33,10 +33,10 @@ public class coordenadas {
     }
 
     public double getEscalaLatitud() {
-        return escalaLatitud;
+        return escalaLatitud; //pasar a estacion.x
     }
 
     public double getEscalaLongitud() {
-        return escalaLongitud;
+        return escalaLongitud; //pasar a estacion.y
     }
 }

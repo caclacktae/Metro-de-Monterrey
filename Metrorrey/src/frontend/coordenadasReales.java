@@ -1,6 +1,6 @@
 package frontend;
 
-public class Datos {
+public class coordenadasReales {
     //coordenadas de las estaciones
     //linea 1 amarilla
     coordenadas talleres = new coordenadas(25.759518295038053, -100.36836470827014);
