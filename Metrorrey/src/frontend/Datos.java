@@ -24,7 +24,19 @@ public class Datos {
     coordenadas exposicion = new coordenadas(25.679536386451773, -100.2453719982521);
 
     //linea 2 verde
-
+    coordenadas sendero = new coordenadas(25.76859855348522, -100.29293305128328);
+    coordenadas santiagoTapia = new coordenadas(25.759433590291916, -100.29564260859165);
+    coordenadas sanNicolas = new coordenadas(25.752719490788586, -100.29803678928157);
+    coordenadas anahuac = new coordenadas(25.73994789401646, -100.302570965012);
+    coordenadas universidad = new coordenadas(25.72448589069541, -100.30818141543523);
+    coordenadas ninosHeroes = new coordenadas(25.71710344143697, -100.31085043280582);
+    coordenadas regina = new coordenadas(25.707867436674807, -100.31412683716479);
+    coordenadas gralAnaya = new coordenadas(25.69681350407827, -100.31701196304881);
+    //cuauhtemoc
+    coordenadas alameda = new coordenadas(25.677021495454046, -100.31832037334797);
+    coordenadas fundadores = new coordenadas(25.672276706197586, -100.31878461884001);
+    coordenadas padreMier = new coordenadas(25.66858692658157, -100.31543893792973);
+    // gral. i. zaragoza
 
     //linea 3 roja
 
