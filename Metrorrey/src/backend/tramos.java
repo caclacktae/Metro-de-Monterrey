@@ -10,4 +10,17 @@ public class tramos {
 		destino=d;
 		distancia=m;
 	}
+		public estacion getOrg() {
+		return origen;
+	}
+	public estacion getDest() {
+		return destino;
+	}
+	public int getDistancia() {
+		return distancia;
+	}
+	//t=e/v -> t=distancia(metros)/35km/h ->t(segundos)=metros/9'7222 (m/s) 
+	public double getDuracion() {
+		return distancia/9.7222;
+	}
 }
