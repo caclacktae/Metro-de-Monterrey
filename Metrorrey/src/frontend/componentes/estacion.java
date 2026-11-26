@@ -1,4 +1,4 @@
-package frontend;
+package frontend.componentes;
 import java.awt.*;
 import javax.swing.*;
 
