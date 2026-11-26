@@ -7,9 +7,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-import backend.coordenadasReales.* ;
-import backend.coordenadas.* ;
-
+import static backend.coordenadas.* ;
+import static backend.coordenadasReales.* ;
 
 public class Datos {
 	
@@ -89,48 +88,48 @@ public class Datos {
 	private final Map<String, double[]> coords = new LinkedHashMap<>();
 
 	private void cargarCoordenadas() {
-	    coords.put("Talleres",              new double[]{ });
-	    coords.put("San Bernabé",           new double[]{ 180, 150 });
-	    coords.put("Unidad Modelo",         new double[]{ 250, 190 });
-	    coords.put("Aztalán",               new double[]{ 320, 230 });
-	    coords.put("Penitenciaría",         new double[]{ 390, 270 });
-	    coords.put("Alfonso Reyes",         new double[]{ 460, 310 });
-	    coords.put("Mitras",                new double[]{ 530, 350 });
-	    coords.put("Simón Bolívar",         new double[]{ 600, 390 });
-	    coords.put("Hospital",              new double[]{ 670, 430 });
-	    coords.put("Edison",                new double[]{ 740, 470 });
-	    coords.put("Central",               new double[]{ 810, 510 });
-	    coords.put("Cuauhtémoc",            new double[]{ 880, 550 }); // transbordo L1/L2
-	    coords.put("Del Golfo",             new double[]{ 950, 590 });
-	    coords.put("Félix U.Gómez",         new double[]{1020, 630 }); // transbordo L1/L3
-	    coords.put("Parque Fundidora",      new double[]{1090, 670 });
-	    coords.put("Y Griega",              new double[]{1160, 710 });
-	    coords.put("Eloy Cavazos",          new double[]{1230, 750 });
-	    coords.put("Lerdo De Tejeda",       new double[]{1300, 790 });
-	    coords.put("Exposición",            new double[]{1370, 830 });
+	    coords.put("Talleres",              new double[]{talleres.getEscalaLongitud(), talleres.getEscalaLatitud()});
+	    coords.put("San Bernabé",           new double[]{sanBernabe.getEscalaLongitud(), sanBernabe.getEscalaLatitud()});
+	    coords.put("Unidad Modelo",         new double[]{unidadModelo.getEscalaLongitud(), unidadModelo.getEscalaLatitud()});
+	    coords.put("Aztlán",               new double[]{aztlan.getEscalaLongitud(), aztlan.getEscalaLatitud()});
+	    coords.put("Penitenciaría",         new double[]{penitenciaria.getEscalaLongitud(), penitenciaria.getEscalaLatitud()});
+	    coords.put("Alfonso Reyes",         new double[]{alfonsoReyes.getEscalaLongitud(), alfonsoReyes.getEscalaLatitud()});
+	    coords.put("Mitras",                new double[]{simonBolivar.getEscalaLongitud(), simonBolivar.getEscalaLatitud()});
+	    coords.put("Simón Bolívar",         new double[]{mitras.getEscalaLongitud(), mitras.getEscalaLatitud()});
+	    coords.put("Hospital",              new double[]{hospital.getEscalaLongitud(), hospital.getEscalaLatitud()});
+	    coords.put("Edison",                new double[]{edison.getEscalaLongitud(), edison.getEscalaLatitud()});
+	    coords.put("Central",               new double[]{central.getEscalaLongitud(), central.getEscalaLatitud()});
+	    coords.put("Cuauhtémoc",            new double[]{cuauhtemoc.getEscalaLongitud(), cuauhtemoc.getEscalaLatitud()}); // transbordo L1/L2
+	    coords.put("Del Golfo",             new double[]{delGolfo.getEscalaLongitud(), delGolfo.getEscalaLatitud()});
+	    coords.put("Félix U.Gómez",         new double[]{felixUGomez.getEscalaLongitud(), felixUGomez.getEscalaLatitud()}); // transbordo L1/L3
+	    coords.put("Parque Fundidora",      new double[]{arenaMonterrey.getEscalaLongitud(), arenaMonterrey.getEscalaLatitud()});
+	    coords.put("Y Griega",              new double[]{yGriega.getEscalaLongitud(), yGriega.getEscalaLatitud()});
+	    coords.put("Eloy Cavazos",          new double[]{eloyCavazos.getEscalaLongitud(), eloyCavazos.getEscalaLatitud()});
+	    coords.put("Lerdo De Tejeda",       new double[]{lerdoDeTejada.getEscalaLongitud(), lerdoDeTejada.getEscalaLatitud()});
+	    coords.put("Exposición",            new double[]{exposicion.getEscalaLongitud(), exposicion.getEscalaLatitud()});
 
-	    coords.put("Sendero",               new double[]{ 100, 900 });
-	    coords.put("Santiago Tapia",        new double[]{ 180, 870 });
-	    coords.put("San Nicolas",           new double[]{ 260, 840 });
-	    coords.put("Anáhuac",               new double[]{ 340, 810 });
-	    coords.put("Universidad",           new double[]{ 420, 780 });
-	    coords.put("Niños Héroes",          new double[]{ 500, 750 });
-	    coords.put("Regina",                new double[]{ 580, 720 });
-	    coords.put("Gral. Anaya",           new double[]{ 660, 690 });
+	    coords.put("Sendero",               new double[]{sendero.getEscalaLongitud(), sendero.getEscalaLatitud()});
+	    coords.put("Santiago Tapia",        new double[]{santiagoTapia.getEscalaLongitud(), santiagoTapia.getEscalaLatitud()});
+	    coords.put("San Nicolas",           new double[]{sanNicolas.getEscalaLongitud(), sanNicolas.getEscalaLatitud()});
+	    coords.put("Anáhuac",               new double[]{anahuac.getEscalaLongitud(), anahuac.getEscalaLatitud()});
+	    coords.put("Universidad",           new double[]{universidad.getEscalaLongitud(), universidad.getEscalaLatitud()});
+	    coords.put("Niños Héroes",          new double[]{ninosHeroes.getEscalaLongitud(), ninosHeroes.getEscalaLatitud()});
+	    coords.put("Regina",                new double[]{regina.getEscalaLongitud(), regina.getEscalaLatitud()});
+	    coords.put("Gral. Anaya",           new double[]{gralAnaya.getEscalaLongitud(), gralAnaya.getEscalaLatitud()});
 	    // Cuauhtémoc ya está arriba: NO REPETIR
-	    coords.put("Alameda",               new double[]{ 960, 520 });
-	    coords.put("Fundadores",            new double[]{1040, 490 });
-	    coords.put("Padre Mier",            new double[]{1120, 460 });
-	    coords.put("Gral. I. Zaragoza",     new double[]{1200, 430 }); // transbordo L2/L3
+	    coords.put("Alameda",               new double[]{alameda.getEscalaLongitud(), alameda.getEscalaLatitud()});
+	    coords.put("Fundadores",            new double[]{fundadores.getEscalaLongitud(), fundadores.getEscalaLatitud()});
+	    coords.put("Padre Mier",            new double[]{padreMier.getEscalaLongitud(), padreMier.getEscalaLatitud()});
+	    coords.put("Gral. I. Zaragoza",     new double[]{gralIZaragoza.getEscalaLongitud(), gralIZaragoza.getEscalaLatitud()}); // transbordo L2/L3
 
-	    coords.put("Hospital Metropolitano",new double[]{ 100, 1300 });
-	    coords.put("Los Ángeles",           new double[]{ 200, 1250 });
-	    coords.put("R. Cortines",           new double[]{ 300, 1200 });
-	    coords.put("Col. Moderna",          new double[]{ 400, 1150 });
-	    coords.put("Metalúrgicos",          new double[]{ 500, 1100 });
+	    coords.put("Hospital Metropolitano",new double[]{hospitalMetropolitano.getEscalaLongitud(), hospitalMetropolitano.getEscalaLatitud()});
+	    coords.put("Los Ángeles",           new double[]{losAngeles.getEscalaLongitud(), losAngeles.getEscalaLatitud()});
+	    coords.put("R. Cortines",           new double[]{ruizCortines.getEscalaLongitud(), ruizCortines.getEscalaLatitud()});
+	    coords.put("Col. Moderna",          new double[]{colModerna.getEscalaLongitud(), colModerna.getEscalaLatitud()});
+	    coords.put("Metalúrgicos",          new double[]{metalurgicos.getEscalaLongitud(), metalurgicos.getEscalaLatitud()});
 	    // Félix U.Gómez ya está arriba: NO REPETIR
-	    coords.put("Col. Obrera",           new double[]{1100, 640 });
-	    coords.put("Santa Lucía",           new double[]{1150, 540 });
+	    coords.put("Col. Obrera",           new double[]{colObrera.getEscalaLongitud(), colObrera.getEscalaLatitud()});
+	    coords.put("Santa Lucía",           new double[]{santaLucia.getEscalaLongitud(), santaLucia.getEscalaLatitud()});
 	    // Gral. I. Zaragoza ya está arriba: NO repetir
 	}
 	
