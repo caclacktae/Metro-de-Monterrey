@@ -39,10 +39,22 @@ public class Datos {
     // gral. i. zaragoza
 
     //linea 3 roja
+    // gral. i. zaragoza
+    coordenadas santaLucia = new coordenadas(25.670589621738465, -100.29879281119341);
+    coordenadas colObrera = new coordenadas(25.67837541626791, -100.29765938992944);
+    //felixUGomez
+    coordenadas metalurgicos = new coordenadas(25.684002422246344, -100.29685881633665);
+    coordenadas colModerna = new coordenadas(25.70025578070719, -100.29290515855028);
+    coordenadas ruizCortines = new coordenadas(25.703252500001096, -100.28867535951703);
+    coordenadas losAngeles = new coordenadas(25.70717315350499, -100.28317349763623);
+    coordenadas hospitalMetropolitano = new coordenadas(25.713980015050808, -100.27328391839818);
 
     //transbordos
     //Linea 1 y linea 2
     coordenadas cuauhtemoc = new coordenadas(25.686100802497105, -100.31690995889781);
     //linea 1 y linea 3
     coordenadas felixUGomez = new coordenadas(25.683970451944205, -100.29686027031752);
-}
+    //linea 2 y linea 3
+    coordenadas gralIZaragoza = new coordenadas(25.667760296444214, -100.31026306526987);
+}   
+
