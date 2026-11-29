@@ -33,52 +33,63 @@ import java.util.Map;
 import java.util.function.Consumer;
 
 /* 
- * Swing => menus, combos y botones
- * Graphics2D => mapa
+ *	Uso de las bibliotecas:
+ *		Swing => menus, combos y botones
+ * 		Graphics2D => mapa
  */
 
 /*
- * Funciones Implementadas:
- * 		zoom con la rueda, arrastrar click para mover mapa, click en estaciones para elegir origen/destino, ruta con menos paradas resaltada
+ *	Funciones Implementadas:
+ * 		Zoom con la rueda
+ * 		Arrastrar click para mover mapa
+ * 		Click en estaciones para elegir el origen y eldestino
+ * 		Ruta con menos paradas resaltada
  */
 
 public class GUI extends JFrame {
 
 	/*
-	 * =====================================================0 PANEL DEL MAPA
-	 * ======================================================
+	 *	PANEL DEL MAPA
+	 *		Dibuja las líneas del mapa, las estaciones, la ruta y gestiona las funciones del ratón
 	 */
 
 	static class MapaPanel extends JPanel {
-		private final Collection<Estacion> estaciones;
-		private final Map<String, List<Estacion>> lineas;
-		private final Map<String, Color> colores;
 		
-
-		private double zoom = 1.0, offX = 0, offY = 0;
-		private List<Estacion> ruta = Collections.emptyList();
-		private Estacion origen, destino, hover;
+		private final Collection<Estacion> estaciones; //todas las estaciones
+		private final Map<String, List<Estacion>> lineas; //asocia la linea a cada estación, siguiendo el orden
+		private final Map<String, Color> colores; //asocia la linea al color
+		
+		private double zoom = 1.0, offX = 0, offY = 0; //transformación de la vista
+		//Estado de la selección de la ruta
+		private List<Estacion> ruta = Collections.emptyList(); //ruta calculada, vacia = no hay ruta
+		private Estacion origen, destino, hover; //Estacion bajo el ratón
 		private Consumer<Estacion> alSeleccionar = e -> {};
 
-		private Point pressPoint, lastPoint;
-		private boolean arrastrando;
-		private boolean vistaInicial = false;
+		private Point pressPoint, lastPoint; //Variables que almacenan los puntos: donde se pulsó y su ultima posición
+		private boolean arrastrando; 
+		private boolean vistaInicial = false; //Ajusta la vista la primera vez solo
 
 		MapaPanel(Collection<Estacion> estaciones, Map<String, List<Estacion>> lineas, Map<String, Color> colores) {
 			this.estaciones = estaciones;
 			this.lineas = lineas;
 			this.colores = colores;
-			setBackground(new Color(0xFAFAFA));
+			setBackground(new Color(0xFAFAFA)); // Color del fondo del mapa
 			ToolTipManager.sharedInstance().registerComponent(this);
 
-			MouseAdapter ma = new MouseAdapter() {
+			MouseAdapter ma = new MouseAdapter() {//Gestor de eventos del ratón: click, arraste, movimiento y rueda
+				/*
+				 * Al pulsar: guarda el punto inicial y reinicia el estado de arrastre
+				 */
 				@Override
 				public void mousePressed(MouseEvent e) {
 					pressPoint = lastPoint = e.getPoint();
 					arrastrando = false;
 
 				}
-
+				
+				/* 
+				 *	Al arrastrar: si se mueve más de 4 píxeles, se considera arrastre, y se desplaza el mapa, sumando el movimiento al offset 
+				 */
 				@Override
 				public void mouseDragged(MouseEvent e) {
 					if (pressPoint == null)
@@ -89,12 +100,14 @@ public class GUI extends JFrame {
 						offX += e.getX() - lastPoint.x;
 						offY += e.getY() - lastPoint.y;
 						repaint();
-
 					}
 					lastPoint = e.getPoint();
 
 				}
 
+				/*
+				 * Al soltar: si es un click, selecciona la estación bajo el cursor
+				 */
 				@Override
 				public void mouseReleased(MouseEvent e) {
 					if (!arrastrando) {
@@ -103,9 +116,11 @@ public class GUI extends JFrame {
 							alSeleccionar.accept(s);
 					}
 					arrastrando = false;
-
 				}
 
+				/*
+				 * Al mover: calcula: hover, tooltip y el cursor
+				 */
 				@Override
 				public void mouseMoved(MouseEvent e) {
 					Estacion s = estacionEn(e.getPoint());
@@ -118,6 +133,9 @@ public class GUI extends JFrame {
 					}
 				}
 
+				/*
+				 * Rueda: el centro es el cursor. Hacia arriba: zoom in x1.1, Hacia abajo: zoom out /1.1
+				 */
 				@Override
 				public void mouseWheelMoved(MouseWheelEvent e) {
 					double factor = e.getWheelRotation() < 0 ? 1.1 : 1 / 1.1;
@@ -129,29 +147,26 @@ public class GUI extends JFrame {
 			addMouseMotionListener(ma);
 			addMouseWheelListener(ma);
 
-			addComponentListener(new ComponentAdapter() {
-
+			addComponentListener(new ComponentAdapter() {//La primera vez que el panel tiene tamaño real, encaja el mapa completo
 				@Override
 				public void componentResized(ComponentEvent e) {
 					if (!vistaInicial && getWidth() > 0) {
 						ajustarVista();
 						vistaInicial = true;
-
 					}
 				}
 			});
 		}
 
-		void setAlSeleccionar(Consumer<Estacion> c) { this.alSeleccionar = c; }
+		void setAlSeleccionar(Consumer<Estacion> c) { this.alSeleccionar = c; } //Guarda la función que se ejecuta al hacer click sobre una estación
 		
-		void setRuta(List<Estacion> ruta, Estacion origen, Estacion destino) {
-			
+		void setRuta(List<Estacion> ruta, Estacion origen, Estacion destino) { //Actualiza la ruta resaltada, las estaciones de origen y destino y repinta
 			this.ruta = ruta;
 			this.origen = origen;
 			this.destino = destino;
 			repaint();
-
 		}
+
 		/** 
 		 * Hace zoom en un punto exacto dependiendo de las parámetros
 		 * @param sx Posición x del punto en el que se quiere hacer zoom
@@ -159,28 +174,28 @@ public class GUI extends JFrame {
 		 * @param factor Cuánto zoom se quiere hacer (Positivo o negativo)
 		 */
 		void zoomEn(double sx, double sy, double factor) {
-			double nuevo = Math.max(0.3, Math.min(6.0, zoom * factor));
-			double f = nuevo / zoom;
-			offX = sx - (sx - offX) * f;
+			double nuevo = Math.max(0.3, Math.min(6.0, zoom * factor)); //limites de zoom
+			double f = nuevo / zoom;	//factor real
+			offX = sx - (sx - offX) * f;	//nuevo offset, evita que el punto se mueva
 			offY = sy - (sy - offY) * f;
 			zoom = nuevo;
 			repaint();
 
 		}
+
 		/**
 		 * Hace zoom al centro del mapa
 		 * @param factor Cuánto zoom se quiere hacer (Positivo o negativo)
 		 */
 		void zoomCentro(double factor) {
 			zoomEn(getWidth() / 2.0, getHeight() / 2.0, factor);
-
 		}
 
 		/**
 		 * Centra y escala el mapa para que quepa completo dentro del panel
 		 */
 		void ajustarVista() {
-			double minX = Double.MAX_VALUE, minY = Double.MAX_VALUE, maxX = -minX, maxY = -minY;
+			double minX = Double.MAX_VALUE, minY = Double.MAX_VALUE, maxX = -minX, maxY = -minY; //Calcula el rectángulo que contiene las estaciones
 			for (Estacion e : estaciones) {
 				minX = Math.min(minX, e.x);
 				maxX = Math.max(maxX, e.x);
@@ -188,9 +203,10 @@ public class GUI extends JFrame {
 				maxY = Math.max(maxY, e.y);
 			}
 
-			double margen = 90;
-			double w = maxX - minX + margen * 2, h = maxY - minY + margen * 2;
+			double margen = 90;	//Espacio libre alrededor del mapa
+			double w = maxX - minX + margen * 2, h = maxY - minY + margen * 2; // zoom que hace caber ancho y alto
 			zoom = Math.min(getWidth() / w, getHeight() / h);
+			//Offsets que centran el mapa en el panel
 			offX = (getWidth() - (maxX - minX) * zoom) / 2 - minX * zoom;
 			offY = (getHeight() - (maxY - minY) * zoom) / 2 - minY * zoom;
 			repaint();
@@ -203,7 +219,7 @@ public class GUI extends JFrame {
 		 * @return La estación más cercana
 		 */
 		private Estacion estacionEn(Point p) {
-			double wx = (p.x - offX) / zoom, wy = (p.y - offY) / zoom;
+			double wx = (p.x - offX) / zoom, wy = (p.y - offY) / zoom; //	Convierte las coordenadas de la pantalla a coordenadas del mapa (deshace el offset y el zoom)
 			Estacion mejor = null;
 			double mejorD = 12; // Este es el radio de detección en unidades del mapa
 			for (Estacion e : estaciones) {
@@ -211,24 +227,26 @@ public class GUI extends JFrame {
 				if (d < mejorD) {
 					mejorD = d;
 					mejor = e;
-
 				}
 			}
 			return mejor;
 		}
 
+		/**
+		 * dibuja el mapa: líneas, ruta resaltada, estaciones y etiquetas
+		 */
 		@Override
 			protected void paintComponent(Graphics g) {
-				super.paintComponent(g);
-				Graphics2D g2 = (Graphics2D) g.create();
+				super.paintComponent(g); //	Fondo
+				Graphics2D g2 = (Graphics2D) g.create();	//	Copia para no modificar el original
 				g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 				g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+				//	Todo lo que se dibuje después, está en coordenadas del mapa
 				g2.translate(offX, offY);
 				g2.scale(zoom, zoom);
 				
 				
 				// LINEAS
-				
 				for (var entry : lineas.entrySet()) {
 					g2.setColor(colores.get(entry.getKey()));
 					g2.setStroke(new BasicStroke(8f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
@@ -245,28 +263,26 @@ public class GUI extends JFrame {
 				}
 				
 				// ESTACIONES Y ETIQUETAS
-				
 				g2.setFont(getFont().deriveFont(10f));
 				for (Estacion e : estaciones) {
-					int r = e.lineas.size() > 1 ? 9 : 6;
+					int r = e.lineas.size() > 1 ? 9 : 6; //radio, mayor en transbordos
 					boolean enRuta = ruta.contains(e);
-					Color relleno = e == origen ? new Color(0x2B8A3E)
+					Color relleno = e == origen ? new Color(0x2B8A3E) // origen: verde, destino: rojo, ruta: crema, el resto en blanco
 							: e == destino ? new Color(0xC92A2A)
 							: enRuta ? new Color(0xFFE8CC) : Color.WHITE;
-					
-					if (e == hover) r += 2;
+					if (e == hover) r += 2; //	La estación sobre la que esté el ratón se agranda
 					g2.setColor(relleno);;
 					g2.fillOval((int) (e.x - r), (int) (e.y - r), r * 2, r * 2);
 					g2.setColor(new Color(0x333333));
 					g2.setColor(Color.BLACK);
-					if(e.lineas.contains("L2") && !e.lineas.contains("L1")) {
+					if(e.lineas.contains("L2") && !e.lineas.contains("L1")) { //	Para las estaciones de la línea 2, texto en horizontal a la derecha
 						g2.drawString(e.nombre,  (float) (e.x + 14), (float) (e.y + 4));
-					} else {
-						AffineTransform guardado = g2.getTransform();
-						g2.translate(e.x - 2,  e.y + 16);;
-						g2.rotate(Math.PI / 4);;
+					} else { //Para el resto de estaciones: 45º bajo la estación
+						AffineTransform guardado = g2.getTransform();	//	Transformación actual
+						g2.translate(e.x - 2,  e.y + 16);;	//	Origen junto a la estación
+						g2.rotate(Math.PI / 4);;	//Giro de 45º
 						g2.drawString(e.getNombreE(), 0, 0);
-						g2.setTransform(guardado);
+						g2.setTransform(guardado);	//restaura para la siguiente estación
 					
 					}
 				}
@@ -274,46 +290,44 @@ public class GUI extends JFrame {
 				
 			}
 
-		private Path2D trazado(List<Estacion> lista) {
+			/*
+			 * Construye la línea que une las estaciones de la lista, en orden
+			 */
+			private Path2D trazado(List<Estacion> lista) {
 			Path2D p = new Path2D.Double();
 			boolean primero = true;
 			for (Estacion e : lista) {
 				if (primero) {
-					p.moveTo(e.x, e.y);
+					p.moveTo(e.x, e.y); //	Inicio: primera estación
 					primero = false;
 				} else {
-					p.lineTo(e.x, e.y);
-
+					p.lineTo(e.x, e.y); //	El resto de estaciones
 				}
 			}
 			return p;
-
 		}
 	}
 
 	/*
-	 * ======================================================== VENTANA PRINCIPAL
-	 * ========================================================
+	 * VENTANA PRINCIPAL
 	 */
 
-	private final Datos datos = new Datos();
-	private final Algoritmo algoritmo = new Algoritmo(datos);
-	private JComboBox<Estacion> cbOrigen = new JComboBox<>();
-	private JComboBox<Estacion> cbDestino = new JComboBox<>();
-	private final JLabel lblResultado = new JLabel("Seleccione la estación de origen y destino");
+	private final Datos datos = new Datos();	//	Modelo: estaciones, líneas y distancias
+	private final Algoritmo algoritmo = new Algoritmo(datos);	//	Cálculo de rutas
+	private JComboBox<Estacion> cbOrigen = new JComboBox<>();	//	Selector de origen
+	private JComboBox<Estacion> cbDestino = new JComboBox<>();	//	Selector de destino
+	private final JLabel lblResultado = new JLabel("Seleccione la estación de origen y destino");	//	Barra inferior
 	private MapaPanel mapa;
 	private boolean actualizando = false;
 
 	public GUI() {
 			super("Metro de Monterrey");
-			datos.cargar();
-			
-			
+			datos.cargar(); //	Carga: estaciones, líneas y coordenadas
 			
 			mapa = new MapaPanel(datos.getEstaciones(), datos.lineas, datos.colores);
-			mapa.setAlSeleccionar(this::alHacerClic);
+			mapa.setAlSeleccionar(this::alHacerClic); // clicks del mapa
 			
-			for (Estacion e : datos.getEstaciones()) {
+			for (Estacion e : datos.getEstaciones()) { // Rellena con todas las estaciones
 				cbOrigen.addItem(e);
 				cbDestino.addItem(e);
 			}
@@ -321,6 +335,7 @@ public class GUI extends JFrame {
 			cbOrigen.setSelectedIndex(-1);
 			cbDestino.setSelectedIndex(-1);
 			
+			// Botones de la barra superior
 			JButton btnBuscar = new JButton ("Buscar ruta");
 			btnBuscar.addActionListener(e -> buscarRuta());
 			
@@ -337,6 +352,7 @@ public class GUI extends JFrame {
 				
 			});
 			
+			// Barra superior: de (origen) <--> a (destino) (buscar) (limpiar)
 			JPanel barra = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 8));
 			barra.add(new JLabel("De:"));
 			barra.add(cbOrigen);
@@ -348,6 +364,7 @@ public class GUI extends JFrame {
 			
 			lblResultado.setBorder(BorderFactory.createEmptyBorder(8, 10, 8, 10));;
 			
+			// Montaje de la ventana: menú, barra superior, mapa en el centro y resultado abajo
 			setJMenuBar(crearMenu());
 			add(barra, BorderLayout.NORTH);
 			add(mapa, BorderLayout.CENTER);
@@ -355,9 +372,10 @@ public class GUI extends JFrame {
 			
 			setDefaultCloseOperation(EXIT_ON_CLOSE);
 			setSize(1050, 650);
-			setLocationRelativeTo(null);
+			setLocationRelativeTo(null); // Centra la ventana en la panyalla
 			
 		}
+
 	/**
 	 * Crea un menú en el que están los menús: Archivo, Vista y Ayuda
 	 * @return
@@ -405,22 +423,30 @@ public class GUI extends JFrame {
 		return mb;
 	} // Finiquitao
 
-	// 1º click = origen, 2º click = destino, 3º Click reinicia con nuevo origen. 
+	/*
+	 *	Gestiona los clicks sobre el mapa:
+	 *	1º click = origen
+	 *	2º click = destino
+	 *	3º click = reinicia con nuevo origen
+	 */
 	private void alHacerClic(Estacion e) {
-			if(cbOrigen.getSelectedItem() == null || cbDestino.getSelectedItem() != null) {
+			if(cbOrigen.getSelectedItem() == null || cbDestino.getSelectedItem() != null) { // si no hay origen, o si ya hay origen y destino: empieza una selección nueva
 				actualizando = true;
 				cbOrigen.setSelectedItem(e);;
 				cbDestino.setSelectedIndex(-1);;
 				actualizando = false;
 				mapa.setRuta(Collections.emptyList(), e, null);
 				lblResultado.setText("Origen: " + e + ". Elige el destino.");
-			} else {
+			} else { // Hay origen y falta destino, lo fija y calcula la ruta
 				cbDestino.setSelectedItem(e);
 				buscarRuta();
 				
 			}
 		}
 
+		/*
+		 * Calcula la ruta entre el origen y el destino, la dibuja y muestra el resumen abajo 
+		 */
 	private void buscarRuta() {
 		Estacion o = (Estacion) cbOrigen.getSelectedItem();
 		Estacion d = (Estacion) cbDestino.getSelectedItem();
@@ -428,14 +454,14 @@ public class GUI extends JFrame {
 			lblResultado.setText("Seleccione la estación de origen y destino");
 			return;
 		}
-		List<Estacion> ruta = algoritmo.calcularRuta(o, d);
+		List<Estacion> ruta = algoritmo.calcularRuta(o, d);	// A* en el backend
 		mapa.setRuta(ruta, o, d);
 		if (ruta.isEmpty()) {
 			lblResultado.setText("No se encontró ruta.");
 			return;
 		}
 
-		StringBuilder sb = new StringBuilder("<html><b>").append(ruta.size() - 1).append(" paradas, ")
+		StringBuilder sb = new StringBuilder("<html><b>").append(ruta.size() - 1).append(" paradas, ") // Texto en html: "N paradas, M transbordo(s)" y debajo el recorrido con flechas
 				.append(algoritmo.contarTrasbordos(ruta)).append(" transbordo(s)</b><br>");
 		for (int i = 0; i < ruta.size(); i++) {
 			sb.append(ruta.get(i));
@@ -448,7 +474,7 @@ public class GUI extends JFrame {
 
 	}
 	/**
-	 * Borra el origen y destino volviendo su Index -1
+	 * Borra el origen y destino volviendo su Index - 1
 	 */
 	private void limpiar() {
 		cbOrigen.setSelectedIndex(-1);
@@ -457,7 +483,7 @@ public class GUI extends JFrame {
 		lblResultado.setText("Seleccione la estación de origen y destino");
 	}
 
-	public static void main(String[] args) {
+	public static void main(String[] args) { // Swing debe crearse en el hilo de eventos (EDT)
 		SwingUtilities.invokeLater(() -> new GUI().setVisible(true));
 
 	}
