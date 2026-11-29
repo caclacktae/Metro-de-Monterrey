@@ -32,6 +32,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
 
+import java.awt.Image;
+
 /* 
  *	Uso de las bibliotecas:
  *		Swing => menus, combos y botones
@@ -336,14 +338,20 @@ public class GUI extends JFrame {
 			cbDestino.setSelectedIndex(-1);
 			
 			// Botones de la barra superior
-			JButton btnBuscar = new JButton ("Buscar ruta");
+			JButton btnBuscar = new JButton ();
 			btnBuscar.addActionListener(e -> buscarRuta());
+			btnBuscar.setIcon(icono("/img/buscar.png", 50));
+			estiloBoton(btnBuscar, "Buscar ruta");
 			
-			JButton btnLimpiar = new JButton("Limpiar");
+			JButton btnLimpiar = new JButton();
 			btnLimpiar.addActionListener( e-> limpiar());
+			btnLimpiar.setIcon(icono("/img/limpiar.png", 50));
+			estiloBoton(btnLimpiar, "Limpiar selección");
 			
-			JButton btnInvertir = new JButton("⇄");
-			btnInvertir.setToolTipText("INvertir origen y destino");
+			JButton btnInvertir = new JButton();
+			btnInvertir.setIcon(icono("/img/invertir.png", 28));
+			estiloBoton(btnInvertir, "Invertir origen y destino");
+			btnInvertir.setToolTipText("Invertir origen y destino");
 			btnInvertir.addActionListener( e-> {              // Invierte el dato guardado en origen y destino y reinicia la búsqueda de ruta
 				Object origenAnterior = cbOrigen.getSelectedItem();
 				cbOrigen.setSelectedItem(cbDestino.getSelectedItem());
@@ -374,6 +382,38 @@ public class GUI extends JFrame {
 			setSize(1050, 650);
 			setLocationRelativeTo(null); // Centra la ventana en la panyalla
 			
+		}
+
+		/*
+		 * Carga una imagen del classpath y la escala, si no existe: null 
+		 */
+		private static ImageIcon icono(String ruta, int tam){
+			java.net.URL url = GUI.class.getResource(ruta);
+			if(url == null) return null;
+			Image original = new ImageIcon(url).getImage();
+			int w = original.getWidth(null); // Ancho
+			int h = original.getHeight(null); // Alto
+			if(w <= 0 || h <= 0) return new ImageIcon(original);
+
+			double escala = Math.min((double) tam / w, (double) tam / h);
+			int nuevoW = Math.max(1,(int) Math.round(w*escala));
+			int nuevoH = Math.max(1, (int) Math.round(h*escala));
+
+			Image escalada = original.getScaledInstance(nuevoW, nuevoH, Image.SCALE_SMOOTH);
+			return new ImageIcon(escalada);
+		}
+
+		/*
+		 * Define el estilo de los botones
+		 */
+		private static void estiloBoton(JButton boton, String tooltip){
+			boton.setToolTipText(tooltip);
+			boton.setBorderPainted(false);
+			boton.setContentAreaFilled(false);
+			boton.setFocusPainted(false);
+			boton.setOpaque(false);
+			boton.setMargin(new java.awt.Insets(0, 0, 0, 0));
+			boton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		}
 
 	/**
