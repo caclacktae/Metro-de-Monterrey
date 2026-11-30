@@ -31,7 +31,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
-
+import java.awt.Stroke;
 import java.awt.Image;
 
 /* 
@@ -75,7 +75,7 @@ public class GUI extends JFrame {
 			this.estaciones = estaciones;
 			this.lineas = lineas;
 			this.colores = colores;
-			setBackground(new Color(0xFAFAFA)); // Color del fondo del mapa
+			setBackground(new Color(0xD3D3D3)); // Color del fondo del mapa
 			ToolTipManager.sharedInstance().registerComponent(this);
 
 			MouseAdapter ma = new MouseAdapter() {//Gestor de eventos del ratón: click, arraste, movimiento y rueda
@@ -266,6 +266,8 @@ public class GUI extends JFrame {
 				
 				// ESTACIONES Y ETIQUETAS
 				g2.setFont(getFont().deriveFont(10f));
+				BasicStroke bordeEstacion = new BasicStroke(2f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND);
+				
 				for (Estacion e : estaciones) {
 					int r = e.lineas.size() > 1 ? 9 : 6; //radio, mayor en transbordos
 					boolean enRuta = ruta.contains(e);
@@ -273,10 +275,18 @@ public class GUI extends JFrame {
 							: e == destino ? new Color(0xC92A2A)
 							: enRuta ? new Color(0xFFE8CC) : Color.WHITE;
 					if (e == hover) r += 2; //	La estación sobre la que esté el ratón se agranda
-					g2.setColor(relleno);;
-					g2.fillOval((int) (e.x - r), (int) (e.y - r), r * 2, r * 2);
-					g2.setColor(new Color(0x333333));
+					
+					int x = (int) (e.x - r);
+					int y = (int) (e.y - r);
+					int tam = r * 2;
+
+					g2.setColor(relleno);
+					g2.fillOval(x, y, tam, tam);
+
 					g2.setColor(Color.BLACK);
+					g2.setStroke(bordeEstacion);
+					g2.drawOval(x, y, tam, tam); //borde negro de las estaciones
+					
 					if(e.lineas.contains("L2") && !e.lineas.contains("L1")) { //	Para las estaciones de la línea 2, texto en horizontal a la derecha
 						g2.drawString(e.nombre,  (float) (e.x + 14), (float) (e.y + 4));
 					} else { //Para el resto de estaciones: 45º bajo la estación
@@ -285,11 +295,9 @@ public class GUI extends JFrame {
 						g2.rotate(Math.PI / 4);;	//Giro de 45º
 						g2.drawString(e.getNombreE(), 0, 0);
 						g2.setTransform(guardado);	//restaura para la siguiente estación
-					
 					}
 				}
 				g2.dispose();
-				
 			}
 
 			/*
@@ -340,16 +348,16 @@ public class GUI extends JFrame {
 			// Botones de la barra superior
 			JButton btnBuscar = new JButton ();
 			btnBuscar.addActionListener(e -> buscarRuta());
-			btnBuscar.setIcon(icono("/img/buscar.png", 50));
+			btnBuscar.setIcon(icono("/img/Buscar.png", 50));
 			estiloBoton(btnBuscar, "Buscar ruta");
 			
 			JButton btnLimpiar = new JButton();
 			btnLimpiar.addActionListener( e-> limpiar());
-			btnLimpiar.setIcon(icono("/img/limpiar.png", 50));
+			btnLimpiar.setIcon(icono("/img/Limpiar.png", 50));
 			estiloBoton(btnLimpiar, "Limpiar selección");
 			
 			JButton btnInvertir = new JButton();
-			btnInvertir.setIcon(icono("/img/invertir.png", 28));
+			btnInvertir.setIcon(icono("/img/Invertir.png", 60));
 			estiloBoton(btnInvertir, "Invertir origen y destino");
 			btnInvertir.setToolTipText("Invertir origen y destino");
 			btnInvertir.addActionListener( e-> {              // Invierte el dato guardado en origen y destino y reinicia la búsqueda de ruta
