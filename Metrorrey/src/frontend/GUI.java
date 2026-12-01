@@ -536,6 +536,7 @@ public class GUI extends JFrame {
 			return;
 		}
 
+		// RESUMEN 
 		StringBuilder sb = new StringBuilder("<html><b>").append(ruta.size() - 1).append(" paradas, ") // Texto en html: "N paradas, M transbordo(s)" y debajo el recorrido con flechas
 				.append(algoritmo.contarTrasbordos(ruta)).append(" transbordo(s)</b><br>");
 		for (int i = 0; i < ruta.size(); i++) {
@@ -544,6 +545,8 @@ public class GUI extends JFrame {
 				sb.append(" → ");
 
 		}
+		// TODO: Clacular tiempo en vez de distancia? (Para eso haría falta conocer la velocidad media del metro o la de cada tramo *emoji de calavera* para ser más precisos)
+		sb.append("<br>").append( algoritmo.calcularDistancia(ruta)/1000).append(" km");
 
 		lblResultado.setText(sb.append("</html").toString());
 

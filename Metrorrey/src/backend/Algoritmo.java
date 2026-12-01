@@ -58,4 +58,22 @@ public class Algoritmo {
         }
         return t;
     }
+    
+    
+ // Se podría hacer que calcularRuta delvolviese un objeto con la distancia o que se guardase 
+ //   en un atributo de la clase para que no recorra la ruta dos veces pero no estoy para pensar tanto ahora
+
+    public double calcularDistancia(List<Estacion> ruta) { 
+    	double distancia = 0.0;
+        for (int i = 0; i < ruta.size() - 1; i++) {
+            Estacion actual = ruta.get(i);
+            Estacion siguiente = ruta.get(i + 1);
+
+            Map<Estacion, Double> vecinos = datos.vecinos.get(actual);
+            if (vecinos != null) {
+                distancia += vecinos.getOrDefault(siguiente, 0.0);
+            }
+        }
+        return distancia;
+    }
 }
