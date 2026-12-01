@@ -70,6 +70,8 @@ public class GUI extends JFrame {
 		private Point pressPoint, lastPoint; //Variables que almacenan los puntos: donde se pulsó y su ultima posición
 		private boolean arrastrando; 
 		private boolean vistaInicial = false; //Ajusta la vista la primera vez solo
+		
+		private final Image fondo = new ImageIcon(GUI.class.getResource("/img/fondo.png")).getImage();
 
 		MapaPanel(Collection<Estacion> estaciones, Map<String, List<Estacion>> lineas, Map<String, Color> colores) {
 			this.estaciones = estaciones;
@@ -247,6 +249,8 @@ public class GUI extends JFrame {
 				g2.translate(offX, offY);
 				g2.scale(zoom, zoom);
 
+				// Fondo en las coordenadas del mapa
+				g2.drawImage(fondo,  -310, -210, 1120, 950,  null);
 				boolean hayRuta = ruta != null && ruta.size() > 1;
 				Color grisOscuro = new Color(0x888888); //Color para las estaciones que no pertenecen a la ruta
 				
