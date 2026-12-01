@@ -246,19 +246,21 @@ public class GUI extends JFrame {
 				//	Todo lo que se dibuje después, está en coordenadas del mapa
 				g2.translate(offX, offY);
 				g2.scale(zoom, zoom);
-				
+
+				boolean hayRuta = ruta != null && ruta.size() > 1;
+				Color grisOscuro = new Color(0x888888); //Color para las estaciones que no pertenecen a la ruta
 				
 				// LINEAS
 				for (var entry : lineas.entrySet()) {
-					g2.setColor(colores.get(entry.getKey()));
+					g2.setColor(hayRuta ? grisOscuro : colores.get(entry.getKey())); //Solo las lineas pertenecientes a la ruta se colorean
 					g2.setStroke(new BasicStroke(8f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 					g2.draw(trazado(entry.getValue()));
 					
 				}
 				
 				// RUTA RESALTADA
-				if (ruta.size() > 1) {
-					g2.setColor(new Color(0xE8590C));
+				if (hayRuta) {
+					g2.setColor(new Color(0xE8590C)); //El color de la ruta
 					g2.setStroke(new BasicStroke(5f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 					g2.draw(trazado(ruta));
 					
@@ -267,8 +269,13 @@ public class GUI extends JFrame {
 				// ESTACIONES Y ETIQUETAS
 				g2.setFont(getFont().deriveFont(10f));
 				BasicStroke bordeEstacion = new BasicStroke(2f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND);
-				
+				java.util.List<String> pintadas = new java.util.ArrayList<>(); //Lista de estaciones ya pintadas, para no repetir transbordos
+
 				for (Estacion e : estaciones) {
+					String pos = Math.round(e.x) + "," + Math.round(e.y);
+					if(pintadas.contains(pos)) continue; //Si ya se pintó una estación en esa posición, no la repite
+					pintadas.add(pos);
+
 					int r = e.lineas.size() > 1 ? 9 : 6; //radio, mayor en transbordos
 					boolean enRuta = ruta.contains(e);
 					Color relleno = e == origen ? new Color(0x2B8A3E) // origen: verde, destino: rojo, ruta: crema, el resto en blanco
@@ -280,14 +287,17 @@ public class GUI extends JFrame {
 					int y = (int) (e.y - r);
 					int tam = r * 2;
 
-					g2.setColor(relleno);
+					g2.setColor(relleno); //relleno de la estación
 					g2.fillOval(x, y, tam, tam);
 
 					g2.setColor(Color.BLACK);
 					g2.setStroke(bordeEstacion);
 					g2.drawOval(x, y, tam, tam); //borde negro de las estaciones
 					
-					if(e.lineas.contains("L2") && !e.lineas.contains("L1")) { //	Para las estaciones de la línea 2, texto en horizontal a la derecha
+					//Color de las estaciones
+					g2.setColor(hayRuta && !enRuta ? new Color(0x777777) : Color.BLACK);
+
+					if(e.lineas.contains("L3")) { //	Para las estaciones de la línea 2, texto en horizontal a la derecha
 						g2.drawString(e.nombre,  (float) (e.x + 14), (float) (e.y + 4));
 					} else { //Para el resto de estaciones: 45º bajo la estación
 						AffineTransform guardado = g2.getTransform();	//	Transformación actual

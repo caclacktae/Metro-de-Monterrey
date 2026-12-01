@@ -43,7 +43,7 @@ public class coordenadasReales {
     public static coordenadas santaLucia = new coordenadas(25.670589621738465, -100.29879281119341);
     public static coordenadas colObrera = new coordenadas(25.67837541626791, -100.29765938992944);
     //felixUGomez
-    public static coordenadas metalurgicos = new coordenadas(25.684002422246344, -100.29685881633665);
+    public static coordenadas metalurgicos = new coordenadas(25.689998614940652, -100.29611926823951);
     public static coordenadas colModerna = new coordenadas(25.70025578070719, -100.29290515855028);
     public static coordenadas ruizCortines = new coordenadas(25.703252500001096, -100.28867535951703);
     public static coordenadas losAngeles = new coordenadas(25.70717315350499, -100.28317349763623);
@@ -53,7 +53,7 @@ public class coordenadasReales {
     //Linea 1 y linea 2
     public static coordenadas cuauhtemoc = new coordenadas(25.686100802497105, -100.31690995889781);
     //linea 1 y linea 3
-    public static coordenadas felixUGomez = new coordenadas(25.683970451944205, -100.29686027031752);
+    public static coordenadas felixUGomez = new coordenadas(25.683979035428287, -100.29685395219718);
     //linea 2 y linea 3
     public static coordenadas gralIZaragoza = new coordenadas(25.667760296444214, -100.31026306526987);
 }   
