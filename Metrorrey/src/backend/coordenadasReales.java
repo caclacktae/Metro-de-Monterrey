@@ -9,8 +9,8 @@ public class coordenadasReales {
     public static coordenadas aztlan = new coordenadas(25.732125924183453, -100.34725778144862);
     public static coordenadas penitenciaria = new coordenadas (25.723334715941874, -100.34252358952514);
     public static coordenadas alfonsoReyes = new coordenadas(25.71548955727435, -100.34253861395159);
-    public static coordenadas mitras = new coordenadas(25.705991686202843, -100.34247953922537);
-    public static coordenadas simonBolivar = new coordenadas(25.6987603067853, -100.34317751843346);
+    public static coordenadas mitras = new coordenadas(25.705963570477287, -100.34269336568175);
+    public static coordenadas simonBolivar = new coordenadas(25.698858596053903, -100.34325118405378);
     public static coordenadas hospital = new coordenadas(25.691956015519203, -100.34408577968733);
     public static coordenadas edison = new coordenadas(25.686867476573077, -100.33365419190443);
     public static coordenadas central = new coordenadas(25.68697190691261, -100.32433540071061);

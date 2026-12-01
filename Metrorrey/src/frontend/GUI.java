@@ -297,15 +297,24 @@ public class GUI extends JFrame {
 					//Color de las estaciones
 					g2.setColor(hayRuta && !enRuta ? new Color(0x777777) : Color.BLACK);
 
-					if(e.lineas.contains("L3")) { //	Para las estaciones de la línea 2, texto en horizontal a la derecha
-						g2.drawString(e.nombre,  (float) (e.x + 14), (float) (e.y + 4));
-					} else { //Para el resto de estaciones: 45º bajo la estación
-						AffineTransform guardado = g2.getTransform();	//	Transformación actual
-						g2.translate(e.x - 2,  e.y + 16);;	//	Origen junto a la estación
-						g2.rotate(Math.PI / 4);;	//Giro de 45º
-						g2.drawString(e.getNombreE(), 0, 0);
-						g2.setTransform(guardado);	//restaura para la siguiente estación
+					etiquetasEstaciones.Posicion p = etiquetasEstaciones.pos(e);
+					String etiqueta = p.recto ? e.nombre : e.getNombreE();
+					int ancho = g2.getFontMetrics().stringWidth(etiqueta);
+
+					if(p.recto && p.radianes == 0.0){
+						float xTxt = (float) (e.x + p.x) - (p.alineadaDer ? ancho : 0);
+						float yTxt = (float) (e.y + p.y);
+						g2.drawString(etiqueta, xTxt, yTxt);
 					}
+					else {
+						AffineTransform guardado = g2.getTransform();
+						g2.translate(e.x + p.x, e.y + p.y);
+						if (p.radianes != 0.0) g2.rotate(p.radianes);
+						float xTxt = p.alineadaDer ? -ancho : 0f;
+						g2.drawString(etiqueta, xTxt, 0f);
+						g2.setTransform(guardado);
+					}
+
 				}
 				g2.dispose();
 			}
