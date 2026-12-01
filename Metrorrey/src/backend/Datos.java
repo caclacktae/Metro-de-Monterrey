@@ -29,7 +29,7 @@ public class Datos {
 		
 		// Línea 1
 		
-		Linea l1 = new Linea("L1", "Línea 1", new Color(0x2B8A3E));
+		Linea l1 = new Linea("L1", "Línea 1", new Color(0xF5A623));
 		agregarLinea(l1, new String[] {"Talleres",
 		"San Bernabé",
 		"Unidad Modelo",
@@ -52,7 +52,7 @@ public class Datos {
 		new double[] { 1500.0, 750.0, 900.0, 1100.0, 800.0, 1100.0, 791.0,762.0,1390.0,942.0,800.0,900.0,900.0,900.0,850.0,1600.0,1300.0,580.0});
 		
 		// Linea 2
-		Linea l2 = new Linea("L2", "Línea 2", new Color(0x1C7ED6));
+		Linea l2 = new Linea("L2", "Línea 2", new Color(0x3FA635));
 		agregarLinea(l2, new String[] { "Sendero",
 				"Santiago Tapia",
 				"San Nicolas",
@@ -69,7 +69,7 @@ public class Datos {
 				new double[]{1099,850,1400,1850,500,1000,1300,1200,650,460,570,570});
 		
 		// LINEA 3
-		 Linea l3 = new Linea("L3", "Línea 3", new Color(0xE8590C));
+		 Linea l3 = new Linea("L3", "Línea 3", new Color(0xE53935));
 	        agregarLinea(l3,
 	            new String[]{"Hospital Metropolitano",
 	            		"Los Ángeles",
@@ -94,8 +94,8 @@ public class Datos {
 	    coords.put("Aztlán",                new double[]{aztlan.getEscalaLatitud(),         aztlan.getEscalaLongitud()});
 	    coords.put("Penitenciaría",         new double[]{penitenciaria.getEscalaLatitud(),  penitenciaria.getEscalaLongitud()});
 	    coords.put("Alfonso Reyes",         new double[]{alfonsoReyes.getEscalaLatitud(),   alfonsoReyes.getEscalaLongitud()});
-	    coords.put("Mitras",                new double[]{simonBolivar.getEscalaLatitud(),   simonBolivar.getEscalaLongitud()});
-	    coords.put("Simón Bolívar",         new double[]{mitras.getEscalaLatitud(),         mitras.getEscalaLongitud()});
+	    coords.put("Mitras",                new double[]{mitras.getEscalaLatitud(),         mitras.getEscalaLongitud()});
+	    coords.put("Simón Bolívar", 		new double[]{simonBolivar.getEscalaLatitud(),   simonBolivar.getEscalaLongitud()});
 	    coords.put("Hospital",              new double[]{hospital.getEscalaLatitud(),       hospital.getEscalaLongitud()});
 	    coords.put("Edison",                new double[]{edison.getEscalaLatitud(),         edison.getEscalaLongitud()});
 	    coords.put("Central",               new double[]{central.getEscalaLatitud(),        central.getEscalaLongitud()});
