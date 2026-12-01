@@ -250,24 +250,32 @@ public class GUI extends JFrame {
 				boolean hayRuta = ruta != null && ruta.size() > 1;
 				Color grisOscuro = new Color(0x888888); //Color para las estaciones que no pertenecen a la ruta
 				
-				// LINEAS
-				for (var entry : lineas.entrySet()) {
-					g2.setColor(hayRuta ? grisOscuro : colores.get(entry.getKey())); //Solo las lineas pertenecientes a la ruta se colorean
-					g2.setStroke(new BasicStroke(8f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-					g2.draw(trazado(entry.getValue()));
-					
-				}
-				
-				// RUTA RESALTADA
-				if (hayRuta) {
-					g2.setColor(new Color(0xE8590C)); //El color de la ruta
-					g2.setStroke(new BasicStroke(5f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-					g2.draw(trazado(ruta));
-					
+				// LINEAS: Se mantiene el color de las líneas original en la ruta
+				g2.setStroke(new BasicStroke(8f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+				for(var entrada : lineas.entrySet()) {
+					String id = entrada.getKey();
+					Color colorLinea = colores.getOrDefault(entrada.getKey(), grisOscuro); //COge el color original o si no, gris
+					List<Estacion> estLista = entrada.getValue();
+
+					for(int i = 0; i < estLista.size() - 1; i++) { //Recorre los segmentos por pares de estaciones
+						Estacion a = estLista.get(i), b = estLista.get(i + 1);
+						boolean enRuta = false;
+						if(hayRuta) { //Si existe la ruta, comprueba por pares, si forma parte de la ruta
+							for(int r = 0; r < ruta.size() - 1; r++) {
+								Estacion r1 = ruta.get(r), r2 = ruta.get(r + 1);
+								if((a == r1 && b == r2) || (a == r2 && b == r1)) {
+									enRuta = true;
+									break; //Se sabe que pertenece a la ruta
+								}
+							}
+						}
+						g2.setColor(!hayRuta || enRuta ? colorLinea : grisOscuro); //Si hay ruta: matiene el color, si no: gris
+						g2.drawLine((int) Math.round(a.x), (int) Math.round(a.y), (int) Math.round(b.x), (int) Math.round(b.y)); //Dibuja la ruta
+					}
 				}
 				
 				// ESTACIONES Y ETIQUETAS
-				g2.setFont(getFont().deriveFont(10f));
+				g2.setFont(getFont().deriveFont(11f));
 				BasicStroke bordeEstacion = new BasicStroke(2f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND);
 				java.util.List<String> pintadas = new java.util.ArrayList<>(); //Lista de estaciones ya pintadas, para no repetir transbordos
 
@@ -295,24 +303,24 @@ public class GUI extends JFrame {
 					g2.drawOval(x, y, tam, tam); //borde negro de las estaciones
 					
 					//Color de las estaciones
-					g2.setColor(hayRuta && !enRuta ? new Color(0x777777) : Color.BLACK);
+					g2.setColor(hayRuta && !enRuta ? new Color(0x777777) : Color.BLACK); //Si las estaciones no forman parte de la ruta: gris claro
 
-					etiquetasEstaciones.Posicion p = etiquetasEstaciones.pos(e);
-					String etiqueta = p.recto ? e.nombre : e.getNombreE();
-					int ancho = g2.getFontMetrics().stringWidth(etiqueta);
+					etiquetasEstaciones.Posicion p = etiquetasEstaciones.pos(e); //Comprueba las posiciones de las etiquetas para cada estación
+					String etiqueta = p.recto ? e.nombre : e.getNombreE(); //Recto: formato normal, si no, otro
+					int ancho = g2.getFontMetrics().stringWidth(etiqueta); //Comprueba el ancho para calcular distancias de alineación
 
-					if(p.recto && p.radianes == 0.0){
+					if(p.recto && p.radianes == 0.0){ //etiquetas rectas
 						float xTxt = (float) (e.x + p.x) - (p.alineadaDer ? ancho : 0);
 						float yTxt = (float) (e.y + p.y);
 						g2.drawString(etiqueta, xTxt, yTxt);
 					}
 					else {
-						AffineTransform guardado = g2.getTransform();
-						g2.translate(e.x + p.x, e.y + p.y);
-						if (p.radianes != 0.0) g2.rotate(p.radianes);
-						float xTxt = p.alineadaDer ? -ancho : 0f;
+						AffineTransform guardado = g2.getTransform(); //guarda la transformación actual
+						g2.translate(e.x + p.x, e.y + p.y); //translada el origen
+						if (p.radianes != 0.0) g2.rotate(p.radianes); //aplica la rotación
+						float xTxt = p.alineadaDer ? -ancho : 0f; //ajusta las coordenadas
 						g2.drawString(etiqueta, xTxt, 0f);
-						g2.setTransform(guardado);
+						g2.setTransform(guardado); //restaura la transformación original
 					}
 
 				}
