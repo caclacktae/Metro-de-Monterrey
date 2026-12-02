@@ -25,50 +25,50 @@ public class Datos {
 	public void cargar() {
 
 		// L1
-		Estacion talleres = new Estacion("Talleres",  25.759518295038053, -100.36836470827014);
-		Estacion sBernabe = new Estacion("San Bernabé",  25.7484414325909, -100.36174728726141);
-		Estacion uModelo = new Estacion("Unidad Modelo", 25.741823954670238, -100.3551202285754);
-		Estacion aztlan = new Estacion("Aztlán", 25.732125924183453, -100.34725778144862);
-		Estacion penitenciaria = new Estacion("Penitenciaría", 25.723334715941874,-100.34252358952514);
-		Estacion aReyes = new Estacion("Alfonso Reyes", 25.71548955727435, -100.34253861395159);
-		Estacion mitras = new Estacion("Mitras", 25.705963570477287, -100.34269336568175);
-		Estacion sBolivar = new Estacion("Simón Bolívar", 25.698858596053903, -100.34325118405378);
-		Estacion hospital = new Estacion("Hospital", 25.691956015519203, -100.34408577968733);
-		Estacion edison = new Estacion("Edison", 25.686867476573077, -100.33365419190443);
-		Estacion central = new Estacion("Central", 25.68697190691261, -100.32433540071061);
-		Estacion cuauhtemoc = new Estacion("Cuauhtémoc", 25.686100802497105, -100.31690995889781); 																											
-		Estacion dGolfo = new Estacion("Del Golfo", 25.68506347477567, -100.30650969310969);
-		Estacion fGomez = new Estacion("Félix U. Gómez", 25.683979035428287, -100.29685395219718);																											
-		Estacion pFundidora = new Estacion("Parque Fundidora", 25.683767959030963,-100.28814467329693);
-		Estacion yGriega = new Estacion("Y Griega", 25.683476780774328, -100.27941078746329);
-		Estacion eCavazos = new Estacion("Eloy Cavazos", 25.680052550847197, -100.26426178392147);
-		Estacion lDT = new Estacion("Lerdo de Tejeda", 25.679849971721968, -100.2522198409276);
-		Estacion exposicion = new Estacion("Exposición", 25.679536386451773, -100.2453719982521);
+		Estacion talleres = new Estacion("Talleres", new int[] { 1 }, 25.759518295038053, -100.36836470827014);
+		Estacion sBernabe = new Estacion("San Bernabé", new int[] { 1 }, 25.7484414325909, -100.36174728726141);
+		Estacion uModelo = new Estacion("Unidad Modelo", new int[] { 1 }, 25.741823954670238, -100.3551202285754);
+		Estacion aztlan = new Estacion("Aztlán", new int[] { 1 }, 25.732125924183453, -100.34725778144862);
+		Estacion penitenciaria = new Estacion("Penitenciaría", new int[] { 1 }, 25.723334715941874,-100.34252358952514);
+		Estacion aReyes = new Estacion("Alfonso Reyes", new int[] { 1 }, 25.71548955727435, -100.34253861395159);
+		Estacion mitras = new Estacion("Mitras", new int[] { 1 }, 25.705963570477287, -100.34269336568175);
+		Estacion sBolivar = new Estacion("Simón Bolívar", new int[] { 1 }, 25.698858596053903, -100.34325118405378);
+		Estacion hospital = new Estacion("Hospital", new int[] { 1 }, 25.691956015519203, -100.34408577968733);
+		Estacion edison = new Estacion("Edison", new int[] { 1 }, 25.686867476573077, -100.33365419190443);
+		Estacion central = new Estacion("Central", new int[] { 1 }, 25.68697190691261, -100.32433540071061);
+		Estacion cuauhtemoc = new Estacion("Cuauhtémoc", new int[] { 1, 2 }, 25.686100802497105, -100.31690995889781); 																											
+		Estacion dGolfo = new Estacion("Del Golfo", new int[] { 1 }, 25.68506347477567, -100.30650969310969);
+		Estacion fGomez = new Estacion("Félix U. Gómez", new int[] { 1, 3 }, 25.683979035428287, -100.29685395219718);																											
+		Estacion pFundidora = new Estacion("Parque Fundidora", new int[] { 1 }, 25.683767959030963,-100.28814467329693);
+		Estacion yGriega = new Estacion("Y Griega", new int[] { 1 }, 25.683476780774328, -100.27941078746329);
+		Estacion eCavazos = new Estacion("Eloy Cavazos", new int[] { 1 }, 25.680052550847197, -100.26426178392147);
+		Estacion lDT = new Estacion("Lerdo de Tejeda", new int[] { 1 }, 25.679849971721968, -100.2522198409276);
+		Estacion exposicion = new Estacion("Exposición", new int[] { 1 }, 25.679536386451773, -100.2453719982521);
 
 		//L2
-		Estacion sendero = new Estacion("Sendero", 25.76859855348522, -100.29293305128328);
-		Estacion santiagoTapia = new Estacion("Santiago Tapia", 25.759433590291916,-100.29564260859165);
-		Estacion sNicolas = new Estacion("San Nicolas", 25.752719490788586, -100.29803678928157);
-		Estacion anahuac = new Estacion("Anáhuac", 25.73994789401646, -100.302570965012);
-		Estacion universidad = new Estacion("Universidad", 25.72448589069541, -100.30818141543523);
-		Estacion nHeroes = new Estacion("Niños Héroes", 25.71710344143697, -100.31085043280582);
-		Estacion regina = new Estacion("Regina", 25.707867436674807, -100.31412683716479);
-		Estacion gAnaya = new Estacion("Gral. Anaya", 25.69681350407827, -100.31701196304881);
-		Estacion alameda = new Estacion("Alameda",  25.677021495454046, -100.31832037334797);
-		Estacion fundadores = new Estacion("Fundadores", 25.672276706197586, -100.31878461884001);
-		Estacion pMier = new Estacion("Padre Mier", 25.66858692658157, -100.31543893792973);
+		Estacion sendero = new Estacion("Sendero", new int[] { 2 }, 25.76859855348522, -100.29293305128328);
+		Estacion santiagoTapia = new Estacion("Santiago Tapia", new int[] { 2 }, 25.759433590291916,-100.29564260859165);
+		Estacion sNicolas = new Estacion("San Nicolas", new int[] { 2 }, 25.752719490788586, -100.29803678928157);
+		Estacion anahuac = new Estacion("Anáhuac", new int[] { 2 }, 25.73994789401646, -100.302570965012);
+		Estacion universidad = new Estacion("Universidad", new int[] { 2 }, 25.72448589069541, -100.30818141543523);
+		Estacion nHeroes = new Estacion("Niños Héroes", new int[] { 2 }, 25.71710344143697, -100.31085043280582);
+		Estacion regina = new Estacion("Regina", new int[] { 2 }, 25.707867436674807, -100.31412683716479);
+		Estacion gAnaya = new Estacion("Gral. Anaya", new int[] { 2 }, 25.69681350407827, -100.31701196304881);
+		Estacion alameda = new Estacion("Alameda", new int[] { 2 }, 25.677021495454046, -100.31832037334797);
+		Estacion fundadores = new Estacion("Fundadores", new int[] { 2 }, 25.672276706197586, -100.31878461884001);
+		Estacion pMier = new Estacion("Padre Mier", new int[] { 2 }, 25.66858692658157, -100.31543893792973);
 
 		// L3
-		Estacion santaLucia = new Estacion("Santa Lucía", 25.670589621738465, -100.29879281119341);
-		Estacion colObrera = new Estacion("Col. Obrera", 25.67837541626791, -100.29765938992944);
-		Estacion metalur = new Estacion("Metalúrgicos", 25.689998614940652, -100.29611926823951);
-		Estacion cModerna = new Estacion("Col. Moderna", 25.70025578070719, -100.29290515855028);
-		Estacion rCortines = new Estacion("Ruíz Cortines", 25.703252500001096, -100.28867535951703);
-		Estacion lAngeles = new Estacion("Los Ángeles", 25.70717315350499, -100.28317349763623);
-		Estacion hMetrop = new Estacion("Hospital Metropolitano", 25.713980015050808,-100.27328391839818);
+		Estacion santaLucia = new Estacion("Santa Lucía", new int[] { 3 }, 25.670589621738465, -100.29879281119341);
+		Estacion colObrera = new Estacion("Col. Obrera", new int[] { 3 }, 25.67837541626791, -100.29765938992944);
+		Estacion metalur = new Estacion("Metalúrgicos", new int[] { 3 }, 25.689998614940652, -100.29611926823951);
+		Estacion cModerna = new Estacion("Col. Moderna", new int[] { 3 }, 25.70025578070719, -100.29290515855028);
+		Estacion rCortines = new Estacion("Ruíz Cortines", new int[] { 3 }, 25.703252500001096, -100.28867535951703);
+		Estacion lAngeles = new Estacion("Los Ángeles", new int[] { 3 }, 25.70717315350499, -100.28317349763623);
+		Estacion hMetrop = new Estacion("Hospital Metropolitano", new int[] { 3 }, 25.713980015050808,-100.27328391839818);
 
 		// L2-L3
-		Estacion gralZarag = new Estacion("Gral. I. Zaragoza", 25.667760296444214,-100.31026306526987); 
+		Estacion gralZarag = new Estacion("Gral. I. Zaragoza", new int[] { 2, 3 }, 25.667760296444214,-100.31026306526987); 
 		
 		Linea l1 = new Linea(1, "Línea 1", new Color(0xF5A623));
 		Linea l2 = new Linea(2, "Línea 2", new Color(0x3FA635));
