@@ -311,7 +311,7 @@ public class GUI extends JFrame {
 					g2.setColor(hayRuta && !enRuta ? new Color(0x777777) : Color.BLACK); //Si las estaciones no forman parte de la ruta: gris claro
 
 					etiquetasEstaciones.Posicion p = etiquetasEstaciones.pos(e); //Comprueba las posiciones de las etiquetas para cada estación
-					String etiqueta = p.recto ? e.nombre : e.getNombreE(); //Recto: formato normal, si no, otro
+					String etiqueta = p.recto ? e.nombre : e.nombre(); //Recto: formato normal, si no, otro
 					int ancho = g2.getFontMetrics().stringWidth(etiqueta); //Comprueba el ancho para calcular distancias de alineación
 
 					if(p.recto && p.radianes == 0.0){ //etiquetas rectas
