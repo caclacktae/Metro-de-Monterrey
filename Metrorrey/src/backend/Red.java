@@ -1,7 +1,6 @@
 package backend;
-import java.util.Graph;
+import es.upm.aedlib.graph.*;
+
 public class Red {
-    
-    
 
 }
