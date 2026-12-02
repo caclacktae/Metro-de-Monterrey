@@ -258,7 +258,7 @@ public class GUI extends JFrame {
 				// LINEAS: Se mantiene el color de las líneas original en la ruta
 				g2.setStroke(new BasicStroke(8f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 				for(var entrada : lineas.entrySet()) {
-					String id = entrada.getKey();
+					
 					Color colorLinea = colores.getOrDefault(entrada.getKey(), grisOscuro); //COge el color original o si no, gris
 					List<Estacion> estLista = entrada.getValue();
 
@@ -366,6 +366,7 @@ public class GUI extends JFrame {
 	public GUI() {
 			super("Metro de Monterrey");
 			datos.cargar(); //	Carga: estaciones, líneas y coordenadas
+			System.out.println("Estaciones cargadas: " + datos.getEstaciones().size());
 			Red red = new Red(datos.lineasArray);
 			this.algoritmo = new Algoritmo(red);
 			mapa = new MapaPanel(datos.getEstaciones(), datos.lineas, datos.colores);

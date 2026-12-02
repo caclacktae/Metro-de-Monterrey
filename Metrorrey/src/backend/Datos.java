@@ -150,6 +150,11 @@ public class Datos {
 		List<Estacion>L1=l1.getEstaciones();
 		List<Estacion>L2=l2.getEstaciones();
 		List<Estacion>L3=l3.getEstaciones();
+
+		estaciones = new ArrayList<>();
+		for (Estacion e : L1) estaciones.add(e);
+		for (Estacion e : L2) if (!estaciones.contains(e)) estaciones.add(e);
+		for (Estacion e : L3) if (!estaciones.contains(e)) estaciones.add(e);
 		
 
 		
