@@ -153,10 +153,10 @@ public class Algoritmo {
     private double heuristica(Vertex<Estacion> actual, Vertex<Estacion> destino) {
         final double R = 6_371_000.0; // radio de la Tierra en metros
 
-        double lat1 = actual.element().getCoordenadas().izq();
-        double lon1 = actual.element().getCoordenadas().dch();
-        double lat2 = destino.element().getCoordenadas().izq();
-        double lon2 = destino.element().getCoordenadas().dch();
+        double lat1 = actual.element().getCoordenadasReales().izq();
+        double lon1 = actual.element().getCoordenadasReales().dch();
+        double lat2 = destino.element().getCoordenadasReales().izq();
+        double lon2 = destino.element().getCoordenadasReales().dch();
 
         double latDistance = Math.toRadians(lat2 - lat1);
         double lonDistance = Math.toRadians(lon2 - lon1);
