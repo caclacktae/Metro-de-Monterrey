@@ -533,7 +533,7 @@ public class GUI extends JFrame {
 			lblResultado.setText("Seleccione la estación de origen y destino");
 			return;
 		}
-		List<Estacion> ruta = algoritmo.calcularRuta(o, d);	// A* en el backend
+		List<Estacion> ruta = viaje.getParadas();	// A* en el backend
 		mapa.setRuta(ruta, o, d);
 		if (ruta.isEmpty()) {
 			lblResultado.setText("No se encontró ruta.");
@@ -541,8 +541,8 @@ public class GUI extends JFrame {
 		}
 
 		// RESUMEN 
-		StringBuilder sb = new StringBuilder("<html><b>").append(ruta.size() - 1).append(" paradas, ") // Texto en html: "N paradas, M transbordo(s)" y debajo el recorrido con flechas
-				.append(algoritmo.contarTrasbordos(ruta)).append(" transbordo(s)</b><br>");
+		StringBuilder sb = new StringBuilder("<html><b>").append(ruta.size() - 1).append(" paradas, "); // Texto en html: "N paradas, M transbordo(s)" y debajo el recorrido con flechas
+			
 		for (int i = 0; i < ruta.size(); i++) {
 			sb.append(ruta.get(i));
 			if (i < ruta.size() - 1)
@@ -550,7 +550,7 @@ public class GUI extends JFrame {
 
 		}
 		// TODO: Clacular tiempo en vez de distancia? (Para eso haría falta conocer la velocidad media del metro o la de cada tramo *emoji de calavera* para ser más precisos)
-		sb.append("<br>").append( algoritmo.calcularDistancia(ruta)/1000).append(" km");
+		sb.append("<br>").append( viaje.getDistancia()/1000).append(" km");
 
 		lblResultado.setText(sb.append("</html").toString());
 
