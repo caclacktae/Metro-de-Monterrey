@@ -130,7 +130,7 @@ public class GUI extends JFrame {
 					Estacion s = estacionEn(e.getPoint());
 					if (s != hover) {
 						hover = s;
-						setToolTipText(s == null ? null : s.nombre + " (" + String.join(", ", s.lineas) + ")");
+						setToolTipText(s == null ? null : s.nombre + " (" + String.join(", ", s.getLineas() + ")"));
 						setCursor(Cursor.getPredefinedCursor(s == null ? Cursor.DEFAULT_CURSOR : Cursor.HAND_CURSOR));
 						repaint();
 
@@ -201,10 +201,10 @@ public class GUI extends JFrame {
 		void ajustarVista() {
 			double minX = Double.MAX_VALUE, minY = Double.MAX_VALUE, maxX = -minX, maxY = -minY; //Calcula el rectángulo que contiene las estaciones
 			for (Estacion e : estaciones) {
-				minX = Math.min(minX, e.x);
-				maxX = Math.max(maxX, e.x);
-				minY = Math.min(minY, e.y);
-				maxY = Math.max(maxY, e.y);
+				minX = Math.min(minX, e.getCoordenadas().izq());
+				maxX = Math.max(maxX, e.getCoordenadas().izq());
+				minY = Math.min(minY, e.getCoordenadas().dch());
+				maxY = Math.max(maxY, e.getCoordenadas().dch());
 			}
 
 			double margen = 90;	//Espacio libre alrededor del mapa
@@ -227,7 +227,7 @@ public class GUI extends JFrame {
 			Estacion mejor = null;
 			double mejorD = 12; // Este es el radio de detección en unidades del mapa
 			for (Estacion e : estaciones) {
-				double d = Math.hypot(e.x - wx, e.y - wy);
+				double d = Math.hypot(e.getCoordenadas().izq() - wx, e.getCoordenadas().dch() - wy);
 				if (d < mejorD) {
 					mejorD = d;
 					mejor = e;
@@ -274,7 +274,7 @@ public class GUI extends JFrame {
 							}
 						}
 						g2.setColor(!hayRuta || enRuta ? colorLinea : grisOscuro); //Si hay ruta: matiene el color, si no: gris
-						g2.drawLine((int) Math.round(a.x), (int) Math.round(a.y), (int) Math.round(b.x), (int) Math.round(b.y)); //Dibuja la ruta
+						g2.drawLine((int) Math.round(a.getCoordenadas().izq()), (int) Math.round(a.getCoordenadas().dch()), (int) Math.round(b.getCoordenadas().izq()), (int) Math.round(b.getCoordenadas().dch())); //Dibuja la ruta
 					}
 				}
 				
@@ -284,19 +284,19 @@ public class GUI extends JFrame {
 				java.util.List<String> pintadas = new java.util.ArrayList<>(); //Lista de estaciones ya pintadas, para no repetir transbordos
 
 				for (Estacion e : estaciones) {
-					String pos = Math.round(e.x) + "," + Math.round(e.y);
+					String pos = Math.round(e.getCoordenadas().izq()) + "," + Math.round(e.getCoordenadas().dch());
 					if(pintadas.contains(pos)) continue; //Si ya se pintó una estación en esa posición, no la repite
 					pintadas.add(pos);
 
-					int r = e.lineas.size() > 1 ? 9 : 6; //radio, mayor en transbordos
+					int r = e.getLineas().length > 1 ? 9 : 6; //radio, mayor en transbordos
 					boolean enRuta = ruta.contains(e);
 					Color relleno = e == origen ? new Color(0x2B8A3E) // origen: verde, destino: rojo, ruta: crema, el resto en blanco
 							: e == destino ? new Color(0xC92A2A)
 							: enRuta ? new Color(0xFFE8CC) : Color.WHITE;
 					if (e == hover) r += 2; //	La estación sobre la que esté el ratón se agranda
 					
-					int x = (int) (e.x - r);
-					int y = (int) (e.y - r);
+					int x = (int) (e.getCoordenadas().izq() - r);
+					int y = (int) (e.getCoordenadas().dch() - r);
 					int tam = r * 2;
 
 					g2.setColor(relleno); //relleno de la estación
@@ -314,13 +314,13 @@ public class GUI extends JFrame {
 					int ancho = g2.getFontMetrics().stringWidth(etiqueta); //Comprueba el ancho para calcular distancias de alineación
 
 					if(p.recto && p.radianes == 0.0){ //etiquetas rectas
-						float xTxt = (float) (e.x + p.x) - (p.alineadaDer ? ancho : 0);
-						float yTxt = (float) (e.y + p.y);
+						float xTxt = (float) (e.getCoordenadas().izq() + p.x) - (p.alineadaDer ? ancho : 0);
+						float yTxt = (float) (e.getCoordenadas().dch() + p.y);
 						g2.drawString(etiqueta, xTxt, yTxt);
 					}
 					else {
 						AffineTransform guardado = g2.getTransform(); //guarda la transformación actual
-						g2.translate(e.x + p.x, e.y + p.y); //translada el origen
+						g2.translate(e.getCoordenadas().izq() + p.x, e.getCoordenadas().dch() + p.y); //translada el origen
 						if (p.radianes != 0.0) g2.rotate(p.radianes); //aplica la rotación
 						float xTxt = p.alineadaDer ? -ancho : 0f; //ajusta las coordenadas
 						g2.drawString(etiqueta, xTxt, 0f);
@@ -339,10 +339,10 @@ public class GUI extends JFrame {
 			boolean primero = true;
 			for (Estacion e : lista) {
 				if (primero) {
-					p.moveTo(e.x, e.y); //	Inicio: primera estación
+					p.moveTo(e.getCoordenadas().izq(), e.getCoordenadas().dch()); //	Inicio: primera estación
 					primero = false;
 				} else {
-					p.lineTo(e.x, e.y); //	El resto de estaciones
+					p.lineTo(e.getCoordenadas().izq(), e.getCoordenadas().dch()); //	El resto de estaciones
 				}
 			}
 			return p;
