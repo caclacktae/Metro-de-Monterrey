@@ -21,7 +21,7 @@ public class etiquetasEstaciones {
     }
 
     //Lista de las estaciones según las posiciones que queremos ponerle a cada una
-    private static final String[] L1_TALLERES_MITRAS = {"Talleres", "Unidad Modelo", "Aztlán", "Penitenciaría","Alfonso Reyes", "Simón Bolívar", "Mitras"};
+    private static final String[] L1_TALLERES_MITRAS = {"Talleres", "San Bernabé", "Unidad Modelo", "Aztlán", "Penitenciaría","Alfonso Reyes", "Simón Bolívar", "Mitras"};
     private static final String[] L1_EDISON_EXPOSICION = {"Edison", "Central", "Cuauhtémoc", "Del Golfo", "Parque Fundidora", "Y Griega", "Eloy Cavazos", "Lerdo De Tejeda", "Exposición"};
     private static final String[] L2_SENDERO_ANAYA = {"Sendero", "Santiago Tapia", "San Nicolás", "Anáhuac", "Universidad", "Niños Héroes", "General Anaya"};
     private static final String[] L2_ALAMEDA_MIER = {"Alameda", "Fundadores", "Padre Mier"};
@@ -40,7 +40,6 @@ public class etiquetasEstaciones {
         String nombre = e.nombre != null ? e.nombre.trim() : "";
         
         //Estaciones especiales
-        if ("San Bernabé".equalsIgnoreCase(nombre)) return new Posicion(14, 0, 0, true, true); //recta derecha
         if ("Hospital".equalsIgnoreCase(nombre)) return new Posicion(-14, 0, 0, true, true); //recta izquierda
         if (nombre.toLowerCase().contains("felix") || nombre.toLowerCase().contains("félix")) return new Posicion(4, 14, Math.PI/4, false, false); //diagonal abajo derecha
         if(nombre.toLowerCase().contains("zaragoza")) return new Posicion(4, 14, Math.PI/4, false, false); //diagonal abajo derecha
