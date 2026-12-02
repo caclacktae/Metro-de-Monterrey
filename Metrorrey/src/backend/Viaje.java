@@ -3,7 +3,7 @@ import java.util.List;
 
 //esto se me ocurre para la hora de calcular los viajes he dejado un par de cosas de idea inicial
 //mañana seguiré con esto. -Pablo
-public class viaje {
+public class Viaje {
 	private List<Estacion> paradas; 
 	private Estacion origen;
 	private Estacion destino;
@@ -12,7 +12,7 @@ public class viaje {
 	private float duracion;
 	private float distancia;
 
-	public viaje(Estacion o, Estacion d,List<Estacion> paradas, String t) {
+	public Viaje(Estacion o, Estacion d,List<Estacion> paradas, String t) {
 		this.paradas = paradas;
 		origen = o;
 		destino = d;
