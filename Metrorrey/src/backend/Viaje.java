@@ -21,28 +21,16 @@ public class Viaje {
 
 	}
 
-	public Estacion getOrigen() {
-		return this.origen;
-	}
+	public Estacion getOrigen() { return this.origen; }
 
-	public Estacion getDestino() {
-		return this.destino;
-	}
+	public Estacion getDestino() { return this.destino;	}
 
-	public List<Estacion> getParadas() {
-		return this.paradas;
-	}
+	public List<Estacion> getParadas() { return this.paradas; }
 
-	public float getDuracion() {
-		return this.duracion;
-	}
+	public float getDuracion() { return this.duracion; }
 
-	public float getDistancia() {
-		return this.distancia;
-	}
+	public float getDistancia() { return this.distancia; }
 
-	public int getTransbordos() {
-		return this.transbordos;
-	}
+	public int getTransbordos() { return this.transbordos; }
 
 }
