@@ -13,7 +13,7 @@ public class Algoritmo {
 
     private final Red red;
 
-    private static final float velocidad_media = 8.33f; // en metros por segundo
+    private static final float velocidad_media = 9.72f; // 35 km/h en metros por segundo
     private static final float tiempo_parada = 20.0f; // tiempo gastado por parada
     private static final float tiempo_transbordo = 180.0f;
 
