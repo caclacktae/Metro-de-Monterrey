@@ -151,13 +151,7 @@ public class Datos {
 		List<Estacion>L2=l2.getEstaciones();
 		List<Estacion>L3=l3.getEstaciones();
 		
-		estaciones=L1;
-		for(int i=0; i<=L2.size();i++) {
-			estaciones.add(L2.get(i));
-		}
-		for(int i=0; i<=L3.size();i++) {
-			estaciones.add(L3.get(i));
-		}
+
 		
 		lineas.put("Línea1", L1);lineas.put("Línea2", L2);lineas.put("Línea3", L3);
 		colores.put("amarillo",new Color(0xF5A623));

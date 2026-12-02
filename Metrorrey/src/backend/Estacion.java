@@ -2,7 +2,7 @@ package backend;
 
 public class Estacion {
     public String nombre; // nombre de la estación
-    private int [] lineas;
+    public int [] lineas;
     private Par<Double,Double> coords;
 
 

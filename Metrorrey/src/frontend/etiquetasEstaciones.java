@@ -50,8 +50,17 @@ public class etiquetasEstaciones {
         if(esta(L3_OBRERAS_ZARAGOZA, nombre)) return new Posicion(4, 14, Math.PI/4, false, false);
         if(esta(L3_HMET_METALURGICOS, nombre)) return new Posicion(14, 4, 0.0, true, false);
         //Prioridad de posición en transbordos
-        if (e.lineas != null && e.lineas != null && (e.lineas.contains("L1") || e.lineas.contains("L2"))) return new Posicion(14, 4, 0.0, true, false);
-        if (e.lineas != null && e.lineas != null && e.lineas.contains("L3")) return new Posicion(4, 14, Math.PI/4, false, false);
+        if (e.lineas != null && (contains(e.lineas,1) || contains(e.lineas,2))) return new Posicion(14, 4, 0.0, true, false);
+        if (e.lineas != null && contains(e.lineas, 3)) return new Posicion(4, 14, Math.PI/4, false, false);
         return new Posicion(-2, 16, Math.PI/4, false, false);
     }
+public static boolean contains(int[] array, int buscar) {
+    for (int i = 0; i < array.length; i++) {
+        if (i == buscar) {
+            return true;
+        }
+    }
+    return false;
+}
+
 }
