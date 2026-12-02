@@ -18,6 +18,7 @@ public class Datos {
 	public  List<Estacion> estaciones = new ArrayList<>();
 	public final Map<String, List<Estacion>> lineas = new LinkedHashMap<>();
 	public final Map<String, Color> colores = new LinkedHashMap<>();
+	public Linea[] lineasArray;
 	
 	
 	public Collection<Estacion> getEstaciones() { return estaciones; }
@@ -162,6 +163,8 @@ public class Datos {
 		colores.put("amarillo",new Color(0xF5A623));
 		colores.put("verde",new Color(0x3FA635));
 		colores.put("rojo",new Color(0xE53935));
+
+		this.lineasArray = new Linea[] {l1, l2, l3};
 	}
 	
 }
