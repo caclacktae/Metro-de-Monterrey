@@ -5,7 +5,8 @@ import javax.swing.*;
 import backend.Algoritmo;
 import backend.Datos;
 import backend.Estacion;
-
+import backend.Red;
+import backend.Viaje;
 
 import java.awt.BasicStroke;
 import java.awt.BorderLayout;
@@ -354,7 +355,8 @@ public class GUI extends JFrame {
 	 */
 
 	private final Datos datos = new Datos();	//	Modelo: estaciones, líneas y distancias
-	private final Algoritmo algoritmo = new Algoritmo(datos);	//	Cálculo de rutas
+	
+	private final Algoritmo algoritmo;	//	Cálculo de rutas
 	private JComboBox<Estacion> cbOrigen = new JComboBox<>();	//	Selector de origen
 	private JComboBox<Estacion> cbDestino = new JComboBox<>();	//	Selector de destino
 	private final JLabel lblResultado = new JLabel("Seleccione la estación de origen y destino");	//	Barra inferior
@@ -364,7 +366,8 @@ public class GUI extends JFrame {
 	public GUI() {
 			super("Metro de Monterrey");
 			datos.cargar(); //	Carga: estaciones, líneas y coordenadas
-			
+			Red red = new Red(datos.lineasArray);
+			this.algoritmo = new Algoritmo(red);
 			mapa = new MapaPanel(datos.getEstaciones(), datos.lineas, datos.colores);
 			mapa.setAlSeleccionar(this::alHacerClic); // clicks del mapa
 			
@@ -533,12 +536,17 @@ public class GUI extends JFrame {
 			lblResultado.setText("Seleccione la estación de origen y destino");
 			return;
 		}
-		List<Estacion> ruta = viaje.getParadas();	// A* en el backend
-		mapa.setRuta(ruta, o, d);
-		if (ruta.isEmpty()) {
+		
+		Viaje viaje = algoritmo.calcularRuta(o,d);
+
+		if (viaje == null) {
+			mapa.setRuta(Collections.emptyList(), o, d);
 			lblResultado.setText("No se encontró ruta.");
 			return;
 		}
+
+		List<Estacion> ruta = viaje.getParadas();
+		mapa.setRuta(ruta, o, d);
 
 		// RESUMEN 
 		StringBuilder sb = new StringBuilder("<html><b>").append(ruta.size() - 1).append(" paradas, "); // Texto en html: "N paradas, M transbordo(s)" y debajo el recorrido con flechas
