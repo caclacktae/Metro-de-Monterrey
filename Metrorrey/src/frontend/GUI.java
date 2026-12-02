@@ -553,13 +553,13 @@ public class GUI extends JFrame {
 		StringBuilder sb = new StringBuilder("<html><b>").append(ruta.size() - 1).append(" paradas, "); // Texto en html: "N paradas, M transbordo(s)" y debajo el recorrido con flechas
 			
 		for (int i = 0; i < ruta.size(); i++) {
-			sb.append(ruta.get(i));
+			sb.append(ruta.get(i).nombre());
 			if (i < ruta.size() - 1)
 				sb.append(" → ");
 
 		}
 		// TODO: Clacular tiempo en vez de distancia? (Para eso haría falta conocer la velocidad media del metro o la de cada tramo *emoji de calavera* para ser más precisos)
-		sb.append("<br>").append( viaje.getDistancia()/1000).append(" km");
+		sb.append("<br>").append( viaje.getDistancia()/1000).append(" km <b>").append(viaje.getDuracion()).append(" mins");
 
 		lblResultado.setText(sb.append("</html").toString());
 
