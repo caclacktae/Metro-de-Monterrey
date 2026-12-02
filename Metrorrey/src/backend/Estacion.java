@@ -1,27 +1,27 @@
 package backend;
 
-import java.util.LinkedHashSet;
-import java.util.Set;
-
 public class Estacion {
     public String nombre; // nombre de la estación
-    boolean extremoLinea; // si es extremo de la linea
-    boolean transbordo; // si tiene trasbordo o no
-    
-    public final double x; // Posiciones de las estaciones en el mapa
-	public final double y;
+    private boolean extremoLinea; // si es extremo de la linea
+    private boolean transbordo; // si tiene trasbordo o no
+    private int [] lineas;
+    private Par<Float,Float> coords;
+
+    //No lo voy a toca aún. 
+
     // La línea se añade después con lineas.add() 
     //linea[][] lineas; // Si es transbordo, se guardan las lineas a las que pertenece la estación
-    public final Set<String> lineas = new LinkedHashSet<>(); // Lo he cambiado a un set porque es más cómodo teehee! (y me viene mejor si se guarda la línea a la que pertenece aunque no sea un transbordo -Asier.B
     
-    public Estacion(String nombre, boolean extremoLinea, boolean transbordo, double x, double y) {
+    public Estacion(String nombre, boolean extremoLinea, int[] lineas, float x, float y) {
         this.nombre = nombre;
         this.extremoLinea = extremoLinea;
-        this.transbordo = transbordo;
-       // this.lineas = lineas;
+        this.lineas = lineas;
+
+        if (lineas.length > 1)
+            transbordo = true;
         
-        this.x = x;
-        this.y = y;
+        coords.setIzq(x);
+        coords.setDch(y);
     }
     
     
@@ -65,7 +65,7 @@ public class Estacion {
  * 	-Asier.B
  * -----------------------------------------------------------------------
  */
-    
+    public String nombre()  { return this.nombre; }
     
     public String getNombreE() { return this.nombre; }
     
@@ -73,8 +73,8 @@ public class Estacion {
 
     public boolean esTransbordo() { return this.transbordo; }
     
-    public Set<String> getLineas() {return lineas; }
-    
-    @Override
-    public String toString() { return nombre; }
+    public Par<Float,Float> getCordenadas(){ return this.coords; }
+
+    public int [] getLineas() {return lineas; }
+
 }
