@@ -40,19 +40,20 @@ public class etiquetasEstaciones {
         String nombre = e.nombre != null ? e.nombre.trim() : "";
         
         //Estaciones especiales
-        if ("Hospital".equalsIgnoreCase(nombre) ||"San Bernabé".equalsIgnoreCase(nombre) ) return new Posicion(-14, 0, 0, true, true); //etiquetas rectas
-        if (nombre.toLowerCase().contains("felix") || nombre.toLowerCase().contains("félix")) return new Posicion(4, 14, Math.PI/4, false, false);
-        if(nombre.toLowerCase().contains("zaragoza")) return new Posicion(4, 14, Math.PI/4, false, false);
+        if ("San Bernabé".equalsIgnoreCase(nombre)) return new Posicion(14, 0, 0, true, true); //recta derecha
+        if ("Hospital".equalsIgnoreCase(nombre)) return new Posicion(-14, 0, 0, true, true); //recta izquierda
+        if (nombre.toLowerCase().contains("felix") || nombre.toLowerCase().contains("félix")) return new Posicion(4, 14, Math.PI/4, false, false); //diagonal abajo derecha
+        if(nombre.toLowerCase().contains("zaragoza")) return new Posicion(4, 14, Math.PI/4, false, false); //diagonal abajo derecha
         //Estaciones por grupos
-        if(esta(L1_TALLERES_MITRAS, nombre) || esta(L2_SENDERO_ANAYA, nombre)) return new Posicion(14, 4, 0.0, true, false);
-        if(esta(L1_EDISON_EXPOSICION, nombre)) return new Posicion(-2,16,Math.PI/4, false, false);
-        if(esta(L2_ALAMEDA_MIER, nombre)) return new Posicion(-10, 14, -Math.PI/4, false, true);
-        if(esta(L3_OBRERAS_ZARAGOZA, nombre)) return new Posicion(4, 14, Math.PI/4, false, false);
-        if(esta(L3_HMET_METALURGICOS, nombre)) return new Posicion(14, 4, 0.0, true, false);
+        if(esta(L1_TALLERES_MITRAS, nombre) || esta(L2_SENDERO_ANAYA, nombre)) return new Posicion(14, 4, 0.0, true, false); //Horizontal derecha
+        if(esta(L1_EDISON_EXPOSICION, nombre)) return new Posicion(-2,16,Math.PI/4, false, false); // Diagonal abajo derecha
+        if(esta(L2_ALAMEDA_MIER, nombre)) return new Posicion(-10, 14, -Math.PI/4, false, true); // Diagonal abajo izquierda
+        if(esta(L3_OBRERAS_ZARAGOZA, nombre)) return new Posicion(4, 14, Math.PI/4, false, false); // Diagonal abajo derecha
+        if(esta(L3_HMET_METALURGICOS, nombre)) return new Posicion(14, 4, 0.0, true, false); // Horizontal derecha
         //Prioridad de posición en transbordos
-        if (e.lineas != null && (contains(e.lineas,1) || contains(e.lineas,2))) return new Posicion(14, 4, 0.0, true, false);
-        if (e.lineas != null && contains(e.lineas, 3)) return new Posicion(4, 14, Math.PI/4, false, false);
-        return new Posicion(-2, 16, Math.PI/4, false, false);
+        if (e.lineas != null && (contains(e.lineas,1) || contains(e.lineas,2))) return new Posicion(14, 4, 0.0, true, false); // HOrizontal derecha
+        if (e.lineas != null && contains(e.lineas, 3)) return new Posicion(4, 14, Math.PI/4, false, false); //Diagonal abajo derecha
+        return new Posicion(-2, 16, Math.PI/4, false, false); // Diagonal abajo derecha
     }
 public static boolean contains(int[] array, int buscar) {
     for (int i = 0; i < array.length; i++) {
