@@ -26,7 +26,7 @@ public class etiquetasEstaciones {
     private static final String[] L2_SENDERO_ANAYA = {"Sendero", "Santiago Tapia", "San Nicolás", "Anáhuac", "Universidad", "Regina", "Niños Héroes", "Gral. Anaya"};
     private static final String[] L2_ALAMEDA_MIER = {"Alameda", "Fundadores", "Padre Mier"};
     private static final String[] L3_OBRERAS_ZARAGOZA = {"Col. Obreras", "Félix U. Gómez", "Santa Lucía", "Gra. Zaragoza"};
-    private static final String[] L3_HMET_METALURGICOS = {"Hospital Metropolitano", "Los Ángeles", "Ruíz. Cortines", "Col. Moderna", "Metalúrgicos"};
+    private static final String[] L3_HMET_METALURGICOS = {"Hospital Metropolitano", "Los Ángeles", "Ruíz Cortines", "Col. Moderna", "Metalúrgicos"};
 
     private static boolean esta(String[] conj, String nom){
         if (nom == null) return false;
