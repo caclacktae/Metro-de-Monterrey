@@ -41,7 +41,7 @@ public class Viaje {
 		return this.distancia;
 	}
 
-	public int transbordos() {
+	public int getTransbordos() {
 		return this.transbordos;
 	}
 
