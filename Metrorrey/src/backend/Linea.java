@@ -29,7 +29,8 @@ public class Linea {
     public int getId() {return id; }
     public String getNombre() {return nombre; }
     public Color getColor() {return color;}
-    public List<Estacion> getEstaciones() {return estaciones;}
+    public List<Estacion> getEstaciones() {return this.estaciones;}
+    public List<Tramo> getTramos(){ return this.tramos;}
 }
         
     
