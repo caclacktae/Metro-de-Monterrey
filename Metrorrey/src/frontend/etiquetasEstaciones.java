@@ -40,7 +40,7 @@ public class etiquetasEstaciones {
         String nombre = e.nombre != null ? e.nombre.trim() : "";
         
         //Estaciones especiales
-        if ("Hospital".equalsIgnoreCase(nombre) ||"San Bernabé".equalsIgnoreCase(nombre) ) return new Posicion(-14, 0, 0, true, true);
+        if ("Hospital".equalsIgnoreCase(nombre) ||"San Bernabé".equalsIgnoreCase(nombre) ) return new Posicion(-14, 0, 0, true, true); //etiquetas rectas
         if (nombre.toLowerCase().contains("felix") || nombre.toLowerCase().contains("félix")) return new Posicion(4, 14, Math.PI/4, false, false);
         if(nombre.toLowerCase().contains("zaragoza")) return new Posicion(4, 14, Math.PI/4, false, false);
         //Estaciones por grupos
