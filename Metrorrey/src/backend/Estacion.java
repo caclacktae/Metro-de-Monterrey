@@ -17,7 +17,10 @@ public class Estacion {
     }
     
 
-    public String nombre()  { return this.nombre; } 
+    public String nombre()  { return this.nombre; }
+    
+    @Override 
+    public String toString() { return this.nombre;}
 
     public Par<Double,Double> getCoordenadas(){ return this.coords; }
     
