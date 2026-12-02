@@ -78,7 +78,7 @@ public class GUI extends JFrame {
 			this.estaciones = estaciones;
 			this.lineas = lineas;
 			this.colores = colores;
-			setBackground(new Color(0xD3D3D3)); // Color del fondo del mapa
+			setBackground(new Color(0xECE7DD)); // Color del fondo del mapa
 			ToolTipManager.sharedInstance().registerComponent(this);
 
 			MouseAdapter ma = new MouseAdapter() {//Gestor de eventos del ratón: click, arraste, movimiento y rueda
