@@ -13,15 +13,16 @@ public class Algoritmo {
 
     private final Red red;
 
-    private static final float velocidad_media   = 8.33f;
-    private static final float tiempo_parada     = 20.0f;
+    private static final float velocidad_media = 8.33f; // en metros por segundo
+    private static final float tiempo_parada = 20.0f; // tiempo gastado por parada
     private static final float tiempo_transbordo = 180.0f;
 
     public Algoritmo(Red red) {
         this.red = red;
     }
 
-    private record Estado(Vertex<Estacion> vertice, int idLinea) {}
+    private record Estado(Vertex<Estacion> vertice, int idLinea) {
+    }
 
     private static class NodoAStar implements Comparable<NodoAStar> {
         final Estado estado;
@@ -79,9 +80,9 @@ public class Algoritmo {
 
                 int idLineaTramo = tramo.getId().izq();
 
-                // Coste en SEGUNDOS: tiempo de recorrido + parada en la estación de llegada
+                // Coste en segundos: tiempo de recorrido + parada en la estación de llegada
                 double costeTramo = tramo.getDistancia() / velocidad_media
-                                  + tiempo_parada;
+                        + tiempo_parada;
 
                 double penalizacion = 0.0;
                 if (actual.estado.idLinea() != -1 && actual.estado.idLinea() != idLineaTramo) {
@@ -133,18 +134,21 @@ public class Algoritmo {
         // La duración es directamente el g del nodo destino (ya en segundos),
         // descontando la parada en la estación final (no debe contarse).
         float segundosTotales = (float) Math.max(0.0, nodoDestino.g - tiempo_parada);
+        segundosTotales += 120.0f; // se le añaden dos minutos de espera inicial.
         float duracionMinutos = segundosTotales / 60.0f;
 
-        Estacion estacionOrigen  = paradas.get(0);
+        Estacion estacionOrigen = paradas.get(0);
         Estacion estacionDestino = paradas.get(paradas.size() - 1);
 
         return new Viaje(estacionOrigen, estacionDestino, paradas,
-                         duracionMinutos, (float) distanciaReal, transbordos);
+                duracionMinutos, (float) distanciaReal, transbordos);
     }
 
     /**
      * Heurística admisible: tiempo mínimo en segundos si se pudiese ir
-     * en línea recta a la velocidad media.
+     * en línea recta a la velocidad media. De esta forma, se puede tener en cuenta
+     * el tiempo perdido en transbordos y el tiempo que emplea el tren en cada
+     * estación de media.
      */
     private double heuristica(Vertex<Estacion> actual, Vertex<Estacion> destino) {
         final double R = 6_371_000.0; // radio de la Tierra en metros
@@ -158,8 +162,8 @@ public class Algoritmo {
         double lonDistance = Math.toRadians(lon2 - lon1);
 
         double a = Math.sin(latDistance / 2) * Math.sin(latDistance / 2)
-                 + Math.cos(Math.toRadians(lat1)) * Math.cos(Math.toRadians(lat2))
-                 * Math.sin(lonDistance / 2) * Math.sin(lonDistance / 2);
+                + Math.cos(Math.toRadians(lat1)) * Math.cos(Math.toRadians(lat2))
+                        * Math.sin(lonDistance / 2) * Math.sin(lonDistance / 2);
         double c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 
         double distanciaMetros = R * c;
