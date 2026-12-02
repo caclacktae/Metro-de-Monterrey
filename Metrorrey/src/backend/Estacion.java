@@ -17,9 +17,7 @@ public class Estacion {
 
         if (lineas.length > 1)
             transbordo = true;
-        
-        coords.setIzq(x);
-        coords.setDch(y);
+        this.coords = new Par<>(x,y);
     }
     
     
