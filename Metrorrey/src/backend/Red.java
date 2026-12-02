@@ -29,7 +29,7 @@ public class Red {
 
     private Vertex<Estacion> buscarEstacion(Estacion estacion) {
         for (Vertex<Estacion> v : grafo.vertices()) {
-            if (v.element().getNombreE().equals(estacion.getNombreE())) {
+            if (v.element().nombre().equals(estacion.nombre())) {
                 return v;
             }
         }
