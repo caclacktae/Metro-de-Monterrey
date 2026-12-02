@@ -69,7 +69,7 @@ public class Estacion {
 
     public boolean esTransbordo() { return this.transbordo; }
     
-    public Par<Double,Double> getCordenadas(){ return this.coords; }
+    public Par<Double,Double> getCoordenadas(){ return this.coords; }
 
     public int [] getLineas() {return lineas; }
 

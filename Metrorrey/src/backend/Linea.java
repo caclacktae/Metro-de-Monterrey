@@ -10,7 +10,7 @@ public class Linea {
     private final int id; // L1, L2, L3
     private final Color color;
     private List<Estacion> estaciones = new ArrayList<>();
-    private List<Estacion> tramos;
+    private List<Tramo> tramos = new ArrayList<>();
    
     public Linea(int id, String nombre, Color color) {
         this.id = id;
@@ -22,7 +22,7 @@ public class Linea {
     	estaciones.add(e);
     }
     public void añadirTramo(Tramo t){
-
+        tramos.add(t);
     }
         
     
